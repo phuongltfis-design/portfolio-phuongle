@@ -2,8 +2,10 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-// TODO (GĐ7): đổi `site` thành địa chỉ thật trên Cloudflare Pages.
+// Địa chỉ xuất bản do GitHub Actions truyền vào (xem .github/workflows/deploy.yml).
+// Chạy trên máy: mặc định là gốc '/'.
 export default defineConfig({
-  site: 'https://portfolio-phuongle.pages.dev',
+  site: process.env.SITE_URL || 'https://phuongltfis-design.github.io',
+  base: process.env.BASE_PATH || '/',
   integrations: [sitemap()],
 });

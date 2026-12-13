@@ -23,3 +23,8 @@ npm run build    # xuất website vào thư mục dist/
 | Màu, font, khoảng cách | `src/styles/tokens.css` |
 
 Nội dung có chữ **PLACEHOLDER** là nội dung tạm, cần thay bằng thông tin thật. Dự án có `placeholder: true` sẽ không được công cụ tìm kiếm lập chỉ mục.
+
+## Xuất bản
+
+Website tự xuất bản lên **GitHub Pages** mỗi khi đẩy code lên nhánh `main` (workflow `.github/workflows/deploy.yml`).
+Link nội bộ luôn viết qua `withBase('/duong-dan/')` (file `src/utils/url.ts`).

@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../utils/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/Button.astro';
 import Sparkle from '../components/Sparkle.astro';
@@ -9,7 +10,7 @@ import Sparkle from '../components/Sparkle.astro';
     <p class="t-display-xl text-brand-display">404</p>
     <h1 class="t-h1">This page drifted away.</h1>
     <p class="t-body-lg text-secondary">The page you are looking for doesn’t exist or has been moved.</p>
-    <Button href="/">Back to home</Button>
+    <Button href={withBase('/')}>Back to home</Button>
   </section>
 </BaseLayout>
 <style>

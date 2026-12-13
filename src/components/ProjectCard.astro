@@ -4,11 +4,12 @@ import type { CollectionEntry } from 'astro:content';
 import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
 import Tag from './Tag.astro';
 import Sparkle from './Sparkle.astro';
+import { withBase } from '../utils/url';
 interface Props { project: CollectionEntry<'projects'>; headingLevel?: 'h2' | 'h3' }
 const { project, headingLevel = 'h3' } = Astro.props;
 const { title, summary, year, tags, cover, coverAlt, placeholder } = project.data;
 const H = headingLevel;
-const href = `/works/${project.id}/`;
+const href = withBase(`/works/${project.id}/`);
 ---
 <article class="card" data-reveal>
   <div class="card__media">

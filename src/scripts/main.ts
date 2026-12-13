@@ -43,7 +43,8 @@ function markCurrentPage() {
   const path = location.pathname.replace(/\/?$/, '/');
   document.querySelectorAll<HTMLAnchorElement>('[data-nav-link]').forEach((a) => {
     const href = new URL(a.href).pathname.replace(/\/?$/, '/');
-    const current = href === '/' ? path === '/' : path.startsWith(href);
+    const home = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+    const current = href === home ? path === home : path.startsWith(href);
     if (current) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
 }

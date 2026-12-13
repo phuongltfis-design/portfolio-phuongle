@@ -1,8 +1,9 @@
 ---
+import { withBase } from '../utils/url';
 /** Logo PULEE — chữ U cách điệu thành mặt cười. */
 import { site } from '../data/site';
 interface Props { href?: string }
-const { href = '/' } = Astro.props;
+const { href = withBase('/') } = Astro.props;
 ---
 <a class="logo" href={href} aria-label={`${site.name} — Home`}>
   <span aria-hidden="true">P</span><svg class="logo__u" viewBox="0 0 20 24" aria-hidden="true">

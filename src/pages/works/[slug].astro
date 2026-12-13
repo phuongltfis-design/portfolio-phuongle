@@ -1,4 +1,5 @@
 ---
+import { withBase } from '../../utils/url';
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import ArrowLeft from '@lucide/astro/icons/arrow-left';
@@ -21,7 +22,7 @@ const { title, summary, year, role, tools, tags, cover, coverAlt, placeholder } 
 <BaseLayout title={title} description={summary} noindex={placeholder}>
   <article class="project">
     <header class="container project__header">
-      <a class="project__back t-label" href="/works/"><ArrowLeft size={16} aria-hidden="true" /> All works</a>
+      <a class="project__back t-label" href={withBase('/works/')}><ArrowLeft size={16} aria-hidden="true" /> All works</a>
       {placeholder && <span class="placeholder-note">Placeholder project</span>}
       <h1 class="t-display-l">{title}</h1>
       <p class="t-body-lg text-secondary project__summary">{summary}</p>
@@ -43,8 +44,8 @@ const { title, summary, year, role, tools, tags, cover, coverAlt, placeholder } 
     <div class="container"><div class="prose"><Content /></div></div>
 
     <nav class="container project__pager" aria-label="More works">
-      {prev ? <a href={`/works/${prev.id}/`} class="pager__link"><span class="t-overline text-secondary"><ArrowLeft size={14} aria-hidden="true" /> Previous</span><span class="t-h2">{prev.data.title}</span></a> : <span />}
-      {next && <a href={`/works/${next.id}/`} class="pager__link pager__link--next"><span class="t-overline text-secondary">Next <ArrowRight size={14} aria-hidden="true" /></span><span class="t-h2">{next.data.title}</span></a>}
+      {prev ? <a href={withBase(`/works/${prev.id}/`)} class="pager__link"><span class="t-overline text-secondary"><ArrowLeft size={14} aria-hidden="true" /> Previous</span><span class="t-h2">{prev.data.title}</span></a> : <span />}
+      {next && <a href={withBase(`/works/${next.id}/`)} class="pager__link pager__link--next"><span class="t-overline text-secondary">Next <ArrowRight size={14} aria-hidden="true" /></span><span class="t-h2">{next.data.title}</span></a>}
     </nav>
   </article>
 </BaseLayout>
