@@ -21,7 +21,7 @@ const attrs = ready
 </Tag>
 <style>
   .cv {
-    --cv-size: 3.5rem;
+    --cv-size: 2.5rem; /* 40px */
     display: inline-flex; align-items: center; justify-content: flex-end;
     height: var(--cv-size); min-width: var(--cv-size); padding: 0;
     border: 0; border-radius: var(--radius-full);
@@ -30,10 +30,10 @@ const attrs = ready
     line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
   }
   .cv[aria-disabled='true'] { cursor: help; }
+  .cv :global(.cv__icon) { width: 1.25rem; height: 1.25rem; flex: none; margin-inline: calc((var(--cv-size) - 1.25rem) / 2); }
+  .cv__label { padding-left: var(--space-4); font-size: var(--text-label); }
   .cv--pill { --cv-size: var(--tap-target); font-size: var(--text-label); }
-  .cv--pill :global(.cv__icon) { width: var(--icon-md); height: var(--icon-md); margin-inline: var(--space-4) var(--space-5); }
-  .cv :global(.cv__icon) { width: 1.5rem; height: 1.5rem; flex: none; margin-inline: calc((var(--cv-size) - 1.5rem) / 2); }
-  .cv__label { padding-left: var(--space-6); }
+  .cv--pill :global(.cv__icon) { width: var(--icon-md); height: var(--icon-md); margin-inline: var(--space-4) var(--space-4); }
 
   /* Dạng icon: chữ ẩn, chạy ra khi hover/focus */
   .cv--icon .cv__label {
@@ -42,7 +42,7 @@ const attrs = ready
       opacity var(--duration-fast) var(--ease-standard);
   }
   .cv--icon:hover .cv__label, .cv--icon:focus-visible .cv__label {
-    max-width: 12rem; padding-left: var(--space-6); opacity: 1;
+    max-width: 12rem; padding-left: var(--space-4); opacity: 1;
   }
   @media (prefers-reduced-motion: reduce) { .cv--icon .cv__label { transition: none; } }
 </style>
