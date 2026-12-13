@@ -1,8 +1,9 @@
 ---
-/** Rail cố định hai bên (chỉ ≥ 1024px): trái = mạng xã hội, phải = tải CV. */
+/** Rail cố định hai bên (chỉ ≥ 1024px): trái = mạng xã hội, phải = tải CV + công tắc sáng/tối (dưới cùng). */
 import SocialLinks from './SocialLinks.astro';
 import RailMark from './RailMark.astro';
 import CvButton from './CvButton.astro';
+import ThemeToggle from './ThemeToggle.astro';
 ---
 <aside class="rail rail--left" aria-label="Social links" transition:persist="rail-left">
   <RailMark />
@@ -10,6 +11,7 @@ import CvButton from './CvButton.astro';
 </aside>
 <div class="rail rail--right" transition:persist="rail-right">
   <CvButton />
+  <ThemeToggle />
 </div>
 <style>
   .rail { display: none; }

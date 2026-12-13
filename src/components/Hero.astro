@@ -38,6 +38,8 @@ const portrait: ImageMetadata | null = heroImage;
 
 <style>
   .hero { min-height: calc(100svh - var(--header-height)); display: grid; overflow-x: clip; align-items: center; padding-block: var(--space-8) var(--space-16); }
+  /* ≥1024: nội dung dồn xuống đáy, dòng cuối thẳng hàng đáy rail (icon mạng xã hội / công tắc) */
+  @media (min-width: 1024px) { .hero { align-items: end; padding-bottom: var(--space-12); } }
   .hero__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
   .hero__visual { position: relative; margin-bottom: var(--space-6); }
   .hero__frame {
