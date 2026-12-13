@@ -18,7 +18,10 @@ import CvButton from './CvButton.astro';
       position: fixed; bottom: var(--space-12); z-index: 20;
       display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
     }
-    .rail--left { left: calc(var(--space-12) - var(--space-3)); }
-    .rail--right { right: var(--space-12); }
+    /* Thẳng hàng với mép logo / nút sáng-tối của header (--chrome-margin) */
+    .rail { --rail-edge: var(--chrome-margin); }
+    /* icon 18px nằm giữa vùng chạm 44px → lùi (44-18)/2 để mép icon thẳng logo */
+    .rail--left { left: calc(var(--rail-edge) - (var(--tap-target) - 18px) / 2); }
+    .rail--right { right: var(--rail-edge); align-items: flex-end; }
   }
 </style>

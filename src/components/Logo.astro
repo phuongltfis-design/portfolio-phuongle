@@ -1,22 +1,17 @@
 ---
+/** Logo PULEE — file gốc do người dùng cung cấp (src/assets/logo.svg, màu #3665FC). */
 import { withBase } from '../utils/url';
-/** Logo PULEE — chữ U cách điệu thành mặt cười. */
 import { site } from '../data/site';
+import logoSvg from '../assets/logo.svg?raw';
 interface Props { href?: string }
 const { href = withBase('/') } = Astro.props;
+const svg = logoSvg.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
 ---
-<a class="logo" href={href} aria-label={`${site.name} — Home`}>
-  <span aria-hidden="true">P</span><svg class="logo__u" viewBox="0 0 20 24" aria-hidden="true">
-    <circle cx="5" cy="3" r="2.2" fill="currentColor" /><circle cx="15" cy="3" r="2.2" fill="currentColor" />
-    <path d="M3 9v4.5a7 7 0 0 0 14 0V9" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
-  </svg><span aria-hidden="true">LEE</span>
-</a>
+<a class="logo" href={href} aria-label={`${site.name} — Home`} set:html={svg} />
 <style>
   .logo {
-    display: inline-flex; align-items: flex-end; gap: 0.06em;
-    font-family: var(--font-body); font-weight: 700; font-size: 1.25rem; line-height: 1;
-    letter-spacing: 0.04em; color: var(--color-text-brand-display); text-decoration: none;
-    min-height: var(--tap-target); align-items: center;
+    display: inline-flex; align-items: center; min-height: var(--tap-target);
+    text-decoration: none; line-height: 0;
   }
-  .logo__u { width: 0.78em; height: 0.94em; margin-bottom: 0.02em; }
+  .logo :global(svg) { width: auto; height: 18px; display: block; }
 </style>

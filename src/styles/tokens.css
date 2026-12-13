@@ -135,7 +135,8 @@
 }
 @media (min-width: 1024px) {
   :root {
-    --page-margin: 6.5rem;       /* 104 */
+    --page-margin: 8.75rem;      /* 140 — lề nội dung (GĐ8) */
+    --chrome-margin: var(--space-12); /* 48 — lề header + rail cố định, thẳng hàng nhau */
     --grid-gutter: var(--space-8);
     --grid-columns: 12;
     --section-space: var(--space-32);

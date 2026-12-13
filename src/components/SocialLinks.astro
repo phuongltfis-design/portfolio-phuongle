@@ -19,7 +19,8 @@ const { direction = 'row', size = 18 } = Astro.props;
   .social__link {
     display: grid; place-items: center; width: var(--tap-target); height: var(--tap-target);
     color: var(--color-text-secondary); border-radius: var(--radius-full);
-    transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+    transition: color var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
   }
-  .social__link:hover { color: var(--color-text-brand); background: var(--color-bg-brand-subtle); }
+  /* Hover: phóng nhẹ + chuyển xanh primary, không nền */
+  .social__link:hover, .social__link:focus-visible { color: var(--color-text-brand-display); transform: scale(1.15); }
 </style>

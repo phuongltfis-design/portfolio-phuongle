@@ -1,18 +1,48 @@
 ---
+/**
+ * Nút tải CV.
+ *  - shape 'icon' (rail phải): tròn đen; hover/focus → mở rộng sang trái, hiện chữ.
+ *  - shape 'pill': luôn hiện chữ.
+ */
 import Download from '@lucide/astro/icons/download';
-import Button from './Button.astro';
 import { site } from '../data/site';
 interface Props { shape?: 'icon' | 'pill'; class?: string }
 const { shape = 'icon', class: className } = Astro.props;
 const ready = Boolean(site.cv);
 const label = ready ? 'Download CV' : 'CV coming soon';
+const Tag = ready ? 'a' : 'button';
+const attrs = ready
+  ? { href: site.cv!, download: '' }
+  : { type: 'button', 'aria-disabled': 'true' };
 ---
-{ready ? (
-  <Button href={site.cv!} shape={shape} download aria-label={shape === 'icon' ? label : undefined} title={label} class={className}>
-    <Download aria-hidden="true" />{shape === 'pill' && label}
-  </Button>
-) : (
-  <Button shape={shape} aria-disabled="true" aria-label={shape === 'icon' ? label : undefined} title={label} class={className}>
-    <Download aria-hidden="true" />{shape === 'pill' && label}
-  </Button>
-)}
+<Tag class:list={['cv', `cv--${shape}`, className]} {...attrs} title={ready ? undefined : label}>
+  <span class="cv__label">{label}</span>
+  <Download class="cv__icon" aria-hidden="true" />
+</Tag>
+<style>
+  .cv {
+    --cv-size: 3.5rem;
+    display: inline-flex; align-items: center; justify-content: flex-end;
+    height: var(--cv-size); min-width: var(--cv-size); padding: 0;
+    border: 0; border-radius: var(--radius-full);
+    background: var(--color-bg-inverse); color: var(--color-text-inverse);
+    font-family: var(--font-body); font-size: var(--text-body); font-weight: var(--weight-medium);
+    line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
+  }
+  .cv[aria-disabled='true'] { cursor: help; }
+  .cv--pill { --cv-size: var(--tap-target); font-size: var(--text-label); }
+  .cv--pill :global(.cv__icon) { width: var(--icon-md); height: var(--icon-md); margin-inline: var(--space-4) var(--space-5); }
+  .cv :global(.cv__icon) { width: 1.5rem; height: 1.5rem; flex: none; margin-inline: calc((var(--cv-size) - 1.5rem) / 2); }
+  .cv__label { padding-left: var(--space-6); }
+
+  /* Dạng icon: chữ ẩn, chạy ra khi hover/focus */
+  .cv--icon .cv__label {
+    max-width: 0; padding-left: 0; overflow: hidden; opacity: 0;
+    transition: max-width var(--duration-base) var(--ease-emphasized), padding var(--duration-base) var(--ease-emphasized),
+      opacity var(--duration-fast) var(--ease-standard);
+  }
+  .cv--icon:hover .cv__label, .cv--icon:focus-visible .cv__label {
+    max-width: 12rem; padding-left: var(--space-6); opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) { .cv--icon .cv__label { transition: none; } }
+</style>
