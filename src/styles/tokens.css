@@ -53,6 +53,7 @@
   --text-h1: clamp(1.875rem, 1.667rem + 0.926vw, 2.5rem);         /* 30 → 40 */
   --text-h2: clamp(1.5rem, 1.417rem + 0.37vw, 1.75rem);           /* 24 → 28 */
   --text-h3: clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem);        /* 18 → 20 */
+  --text-lead: clamp(1.125rem, 1rem + 0.556vw, 1.5rem);            /* 18 → 24 — dòng giới thiệu Hero (GĐ8) */
   --text-body-lg: clamp(1.0625rem, 1rem + 0.278vw, 1.25rem);      /* 17 → 20 */
   --text-body: 1rem;
   --text-body-sm: 0.875rem;
