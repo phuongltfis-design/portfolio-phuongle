@@ -92,13 +92,13 @@
   --space-32: 8rem;    /* 128 */
 
   /* ---------- Layout ---------- */
-  --container-max: 77rem;        /* 1232 */
+  --container-max: 80rem;        /* 1280 — 1440 − 2×80 (GĐ8) */
   --page-margin: 1.25rem;        /* 20 mobile */
   --grid-gutter: var(--space-4); /* 16 mobile */
   --grid-columns: 4;
   --section-space: var(--space-16);
   --header-height: 5.5rem;   /* 88 = padding trên 24 + nút 40 + padding dưới 24 (GĐ8) */
-  --header-top-extra: 0px;   /* ≥1024: thêm 36px để padding top trang = 60px */
+  --header-top-extra: 0px;   /* ≥1024: thêm 36px để padding top trang = 40px */
 
   /* ---------- Border & Radius ---------- */
   --border-thin: 1px;
@@ -136,9 +136,9 @@
 }
 @media (min-width: 1024px) {
   :root {
-    --page-margin: 8.75rem;      /* 140 — lề nội dung (GĐ8) */
-    --chrome-margin: var(--page-margin); /* 140 — header, rail và nội dung cùng lề 2 bên (GĐ8) */
-    --header-top-extra: 2.25rem; /* +36 → logo/nút cách mép trên 60px khi ở đầu trang; khi cuộn header còn 88px */
+    --page-margin: 5rem;         /* 80 — lề 2 bên trang (GĐ8) */
+    --chrome-margin: var(--page-margin); /* = lề trang: header, rail và nội dung cùng lề 2 bên (GĐ8) */
+    --header-top-extra: 1rem;    /* +16 → logo/nút cách mép trên 40px khi ở đầu trang; khi cuộn header còn 88px */
     --chrome-bottom: clamp(3.75rem, 8svh, 6rem); /* đáy rail + Hero: tối thiểu 60px, 64–72px ở màn 800–900px cao, tối đa 96px */
     --grid-gutter: var(--space-8);
     --grid-columns: 12;
