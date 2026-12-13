@@ -97,7 +97,7 @@
   --grid-gutter: var(--space-4); /* 16 mobile */
   --grid-columns: 4;
   --section-space: var(--space-16);
-  --header-height: 4.5rem;
+  --header-height: 5.5rem;   /* 88 = padding trên 24 + nút 40 + padding dưới 24 (GĐ8) */
 
   /* ---------- Border & Radius ---------- */
   --border-thin: 1px;
