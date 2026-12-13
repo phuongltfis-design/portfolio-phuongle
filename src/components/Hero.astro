@@ -37,7 +37,7 @@ const portrait: ImageMetadata | null = heroImage;
 </section>
 
 <style>
-  .hero { min-height: calc(100svh - var(--header-height) - 2 * var(--header-top-extra)); display: grid; overflow-x: clip; align-items: center; padding-block: var(--space-8) var(--space-16); }
+  .hero { min-height: calc(100svh - var(--header-height)); display: grid; overflow-x: clip; align-items: center; padding-block: var(--space-8) var(--space-16); }
   /* ≥1024: nội dung dồn xuống đáy, dòng cuối thẳng hàng đáy rail (icon mạng xã hội / công tắc) */
   @media (min-width: 1024px) { .hero { align-items: end; padding-top: var(--space-6); padding-bottom: var(--chrome-bottom); } }
   .hero__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }

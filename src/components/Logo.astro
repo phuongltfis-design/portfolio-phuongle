@@ -10,7 +10,7 @@ const svg = logoSvg.replace('<svg ', '<svg aria-hidden="true" focusable="false" 
 <a class="logo" href={href} aria-label={`${site.name} — Home`} set:html={svg} />
 <style>
   .logo {
-    display: inline-flex; align-items: center; min-height: var(--tap-target);
+    display: inline-flex; align-items: center; min-height: 2.5rem;
     text-decoration: none; line-height: 0;
   }
   .logo :global(svg) { width: auto; height: 20px; display: block; } /* theo ảnh header mẫu: logo ≈ 1/2 chiều cao nút CV (40px) */
