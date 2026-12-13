@@ -3,13 +3,16 @@
  *  Hiện tại: chỉ hiển thị (light mode). Dark mode V0.2 đang hoãn — khi làm, bỏ aria-disabled và nối chức năng trong main.ts. */
 import Sun from '@lucide/astro/icons/sun';
 import Moon from '@lucide/astro/icons/moon';
+interface Props { vertical?: boolean }
+const { vertical = false } = Astro.props;
+const icon = vertical ? 16 : 12;
 ---
 <button
-  class="theme-toggle" type="button" role="switch" aria-checked="false"
+  class:list={['theme-toggle', { 'theme-toggle--vertical': vertical }]} type="button" role="switch" aria-checked="false"
   aria-label="Dark mode" aria-disabled="true" title="Dark mode — coming soon" data-theme-toggle
 >
-  <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true"><Sun size={12} /></span>
-  <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true"><Moon size={12} /></span>
+  <span class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true"><Sun size={icon} /></span>
+  <span class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true"><Moon size={icon} /></span>
   <span class="theme-toggle__knob" aria-hidden="true"></span>
 </button>
 <style>
@@ -34,4 +37,9 @@ import Moon from '@lucide/astro/icons/moon';
   .theme-toggle[aria-checked='true'] .theme-toggle__knob { transform: translateX(1.25rem); }
   .theme-toggle[aria-checked='true'] .theme-toggle__icon--sun { color: var(--color-text-secondary); }
   .theme-toggle[aria-checked='true'] .theme-toggle__icon--moon { color: var(--color-text-inverse); }
+  /* Dọc (rail phải): rộng 36px, mặt trời trên, mặt trăng dưới */
+  .theme-toggle--vertical { flex-direction: column; width: 2.25rem; height: 4.125rem; padding: 6px 0; }
+  .theme-toggle--vertical::before { inset: 0 -4px; }
+  .theme-toggle--vertical .theme-toggle__knob { width: 1.75rem; height: 1.75rem; top: 3px; left: 3px; }
+  .theme-toggle--vertical[aria-checked='true'] .theme-toggle__knob { transform: translateY(1.875rem); }
 </style>
