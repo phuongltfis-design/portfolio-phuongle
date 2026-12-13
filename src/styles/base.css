@@ -120,7 +120,7 @@ li:nth-child(4) > [data-reveal], [data-reveal]:nth-child(4) { transition-delay: 
 }
 
 /* Khung trang: footer luôn nằm cuối màn hình khi nội dung ngắn */
-.page { min-height: calc(100svh - var(--header-height)); display: flex; flex-direction: column; }
+.page { min-height: calc(100svh - var(--header-height) - var(--header-top-extra)); display: flex; flex-direction: column; }
 .page > main { flex: 1; }
 .page > main:has(> .page-center) { display: flex; }
 .page > main > .page-center { flex: 1; }

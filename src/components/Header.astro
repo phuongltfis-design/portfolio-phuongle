@@ -60,7 +60,8 @@ import { site } from '../data/site';
 
 <style>
   .header {
-    position: sticky; top: 0; z-index: 30; height: var(--header-height);
+    position: sticky; top: calc(-1 * var(--header-top-extra)); z-index: 30;
+    height: calc(var(--header-height) + var(--header-top-extra)); padding-top: var(--header-top-extra);
     background: color-mix(in srgb, var(--color-bg-page) 85%, transparent);
     backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     border-bottom: var(--border-thin) solid transparent;
