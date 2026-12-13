@@ -19,7 +19,7 @@ import ThemeToggle from './ThemeToggle.astro';
     position: absolute; bottom: var(--chrome-bottom); z-index: 20;
     display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
     /* thẳng hàng lề header; màn rộng hơn container thì theo mép container */
-    --rail-edge: max(var(--chrome-margin), (100vw - var(--container-max)) / 2);
+    --rail-edge: max(var(--chrome-margin), (100% - var(--container-max)) / 2); /* 100% = bề rộng trang (không tính thanh cuộn) */
   }
   /* icon 18px nằm giữa vùng chạm 44px → lùi (44-18)/2 để mép icon thẳng logo */
   .rail--left { left: calc(var(--rail-edge) - (var(--tap-target) - 18px) / 2); }
