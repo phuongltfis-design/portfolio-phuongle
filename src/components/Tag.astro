@@ -1,0 +1,13 @@
+---
+interface Props { tone?: 'neutral' | 'brand' }
+const { tone = 'neutral' } = Astro.props;
+---
+<span class:list={['tag', `tag--${tone}`]}><slot /></span>
+<style>
+  .tag {
+    display: inline-flex; align-items: center; min-height: 1.75rem; padding: var(--space-1) var(--space-3);
+    border: var(--border-thin) solid var(--color-border-subtle); border-radius: var(--radius-full);
+    font-size: var(--text-body-sm); line-height: 1.2; color: var(--color-text-secondary); background: var(--color-bg-surface);
+  }
+  .tag--brand { border-color: transparent; background: var(--color-bg-brand-subtle); color: var(--color-text-brand); }
+</style>

@@ -1,0 +1,30 @@
+---
+/** Họa tiết ngôi sao 4 cánh. Chỉ trang trí, ẩn khỏi trình đọc màn hình. */
+interface Props {
+  size?: number;
+  tone?: 'brand' | 'neutral';
+  twinkle?: boolean;
+  delay?: string;
+  class?: string;
+  style?: string;
+}
+const { size = 24, tone = 'neutral', twinkle = false, delay = '0s', class: className, style } = Astro.props;
+---
+<svg
+  class:list={['sparkle', `sparkle--${tone}`, { 'sparkle--twinkle': twinkle }, className]}
+  style={`--sparkle-delay:${delay};${style ?? ''}`}
+  width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"
+>
+  <path d="M12 0C12.6 6.4 17.6 11.4 24 12 17.6 12.6 12.6 17.6 12 24 11.4 17.6 6.4 12.6 0 12 6.4 11.4 11.4 6.4 12 0Z" fill="currentColor" />
+</svg>
+
+<style>
+  .sparkle { flex: none; }
+  .sparkle--brand { color: var(--color-decor-brand); }
+  .sparkle--neutral { color: var(--color-decor-neutral); }
+  .sparkle--twinkle { animation: twinkle 3s var(--ease-standard) infinite; animation-delay: var(--sparkle-delay); }
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+</style>

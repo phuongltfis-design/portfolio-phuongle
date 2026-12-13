@@ -1,0 +1,21 @@
+---
+/** Logo PULEE — chữ U cách điệu thành mặt cười. */
+import { site } from '../data/site';
+interface Props { href?: string }
+const { href = '/' } = Astro.props;
+---
+<a class="logo" href={href} aria-label={`${site.name} — Home`}>
+  <span aria-hidden="true">P</span><svg class="logo__u" viewBox="0 0 20 24" aria-hidden="true">
+    <circle cx="5" cy="3" r="2.2" fill="currentColor" /><circle cx="15" cy="3" r="2.2" fill="currentColor" />
+    <path d="M3 9v4.5a7 7 0 0 0 14 0V9" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" />
+  </svg><span aria-hidden="true">LEE</span>
+</a>
+<style>
+  .logo {
+    display: inline-flex; align-items: flex-end; gap: 0.06em;
+    font-family: var(--font-body); font-weight: 700; font-size: 1.25rem; line-height: 1;
+    letter-spacing: 0.04em; color: var(--color-text-brand-display); text-decoration: none;
+    min-height: var(--tap-target); align-items: center;
+  }
+  .logo__u { width: 0.78em; height: 0.94em; margin-bottom: 0.02em; }
+</style>

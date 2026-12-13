@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import Sparkle from '../components/Sparkle.astro';
+import Mail from '@lucide/astro/icons/mail';
+import { site } from '../data/site';
+---
+<BaseLayout title="Contact" description="Get in touch with Phuong Le.">
+  <section class="container contact page-center" aria-labelledby="contact-title">
+    <Sparkle size={40} tone="brand" twinkle />
+    <p class="t-overline text-brand">Contact</p>
+    <h1 id="contact-title" class="t-display-xl">Let’s work <span class="text-brand-display">together</span></h1>
+    <p class="t-body-lg text-secondary contact__text">Have a project in mind or just want to say hi? My inbox is open.</p>
+    <Button href={`mailto:${site.email}`} size="lg"><Mail aria-hidden="true" />{site.email}</Button>
+    <SocialLinks />
+  </section>
+</BaseLayout>
+<style>
+  .contact {
+    flex: 1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    gap: var(--space-6); padding-block: var(--space-16);
+  }
+  .contact__text { max-width: 36rem; }
+</style>

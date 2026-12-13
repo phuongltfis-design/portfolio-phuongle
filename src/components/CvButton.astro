@@ -1,0 +1,18 @@
+---
+import Download from '@lucide/astro/icons/download';
+import Button from './Button.astro';
+import { site } from '../data/site';
+interface Props { shape?: 'icon' | 'pill'; class?: string }
+const { shape = 'icon', class: className } = Astro.props;
+const ready = Boolean(site.cv);
+const label = ready ? 'Download CV' : 'CV coming soon';
+---
+{ready ? (
+  <Button href={site.cv!} shape={shape} download aria-label={shape === 'icon' ? label : undefined} title={label} class={className}>
+    <Download aria-hidden="true" />{shape === 'pill' && label}
+  </Button>
+) : (
+  <Button shape={shape} aria-disabled="true" aria-label={shape === 'icon' ? label : undefined} title={label} class={className}>
+    <Download aria-hidden="true" />{shape === 'pill' && label}
+  </Button>
+)}

@@ -1,0 +1,42 @@
+---
+/** Button / link dạng nút. variant: primary (đen), secondary (viền), ghost. shape icon: nút tròn chỉ có icon. */
+import type { HTMLAttributes } from 'astro/types';
+type Props = HTMLAttributes<'a'> & HTMLAttributes<'button'> & {
+  variant?: 'primary' | 'secondary' | 'ghost';
+  size?: 'md' | 'lg';
+  shape?: 'pill' | 'icon';
+  href?: string;
+};
+const { variant = 'primary', size = 'md', shape = 'pill', href, class: className, ...rest } = Astro.props;
+const Tag = href ? 'a' : 'button';
+---
+<Tag
+  class:list={['btn', `btn--${variant}`, `btn--${size}`, `btn--${shape}`, className]}
+  href={href}
+  type={href ? undefined : (rest.type ?? 'button')}
+  {...rest}
+><slot /></Tag>
+
+<style>
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+    min-height: var(--tap-target); padding: var(--space-3) var(--space-6);
+    border: var(--border-thin) solid transparent; border-radius: var(--radius-full);
+    font-family: var(--font-body); font-size: var(--text-label); font-weight: var(--weight-medium);
+    letter-spacing: var(--tracking-label); line-height: 1; text-decoration: none; white-space: nowrap;
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard),
+      border-color var(--duration-fast) var(--ease-standard), transform var(--duration-base) var(--ease-emphasized);
+  }
+  .btn--lg { min-height: 3.25rem; padding-inline: var(--space-8); font-size: var(--text-body); }
+  .btn--icon { width: var(--tap-target); padding: 0; }
+  .btn--primary { background: var(--color-bg-inverse); color: var(--color-text-inverse); }
+  .btn--primary:hover { background: var(--color-text-brand); transform: translateY(-2px); }
+  .btn--secondary { border-color: var(--color-text-primary); color: var(--color-text-primary); }
+  .btn--secondary:hover { background: var(--color-text-primary); color: var(--color-text-inverse); }
+  .btn--ghost { color: var(--color-text-primary); }
+  .btn--ghost:hover { background: var(--color-bg-subtle); }
+  .btn[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; transform: none; }
+  /* Nút tròn chỉ có icon (rail CV) luôn giữ nền đen, kể cả khi CV chưa có */
+  .btn--icon[aria-disabled='true'] { opacity: 1; cursor: help; }
+  .btn :global(svg) { width: var(--icon-md); height: var(--icon-md); flex: none; }
+</style>

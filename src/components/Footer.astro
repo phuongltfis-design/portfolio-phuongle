@@ -1,0 +1,24 @@
+---
+import ArrowUp from '@lucide/astro/icons/arrow-up';
+import Logo from './Logo.astro';
+import SocialLinks from './SocialLinks.astro';
+import { site } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <Logo />
+      <p class="t-body-sm text-secondary">© {year} {site.name}. All rights reserved.</p>
+    </div>
+    <SocialLinks />
+    <a class="footer__top t-label" href="#main">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
+  </div>
+</footer>
+<style>
+  .footer { border-top: var(--border-thin) solid var(--color-border-subtle); padding-block: var(--space-12); }
+  .footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); }
+  .footer__brand { display: flex; flex-direction: column; gap: var(--space-2); }
+  .footer__top { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-target); text-decoration: none; }
+  .footer__top:hover { color: var(--color-text-brand); }
+</style>

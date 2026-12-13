@@ -1,0 +1,25 @@
+---
+import { site } from '../data/site';
+import SocialIcon from './SocialIcon.astro';
+interface Props { direction?: 'row' | 'column'; size?: number }
+const { direction = 'row', size = 18 } = Astro.props;
+---
+<ul class:list={['social', `social--${direction}`]} role="list">
+  {site.socials.map((s) => (
+    <li>
+      <a class="social__link" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (opens in a new tab)`}>
+        <SocialIcon name={s.icon} size={size} />
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .social { display: flex; gap: var(--space-2); }
+  .social--column { flex-direction: column; gap: var(--space-1); }
+  .social__link {
+    display: grid; place-items: center; width: var(--tap-target); height: var(--tap-target);
+    color: var(--color-text-secondary); border-radius: var(--radius-full);
+    transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard);
+  }
+  .social__link:hover { color: var(--color-text-brand); background: var(--color-bg-brand-subtle); }
+</style>

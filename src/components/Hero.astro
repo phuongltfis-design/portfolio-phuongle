@@ -1,0 +1,83 @@
+---
+/** Hero theo concept: ảnh khung viên thuốc + badge xoay + sparkle + lời chào. */
+import RotatingBadge from './RotatingBadge.astro';
+import Sparkle from './Sparkle.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+// Ảnh hero: src/assets/hero.png (đã có sẵn nền oval, mũ tràn khung). Thay file để đổi ảnh.
+import heroImage from '../assets/hero.png';
+const portrait: ImageMetadata | null = heroImage;
+---
+<section id="top" class="hero" aria-labelledby="hero-title">
+  <div class="container hero__inner">
+    <div class="hero__visual">
+      <div class:list={['hero__frame', { 'hero__frame--photo': portrait }]}>
+        {portrait ? (
+          <Image src={portrait} alt="Portrait of Phuong Le" class="hero__photo" widths={[280, 440, 560, 752]} sizes="(min-width: 768px) 280px, 220px" loading="eager" fetchpriority="high" />
+        ) : (
+          <div class="hero__photo-placeholder"><span class="placeholder-note">Photo placeholder</span></div>
+        )}
+      </div>
+      <RotatingBadge class="hero__badge" />
+      <Sparkle class="hero__sp hero__sp--1" size={36} twinkle />
+      <Sparkle class="hero__sp hero__sp--2" size={14} twinkle delay="0.8s" />
+      <Sparkle class="hero__sp hero__sp--3" size={24} twinkle delay="1.6s" />
+      <Sparkle class="hero__sp hero__sp--4" size={10} tone="brand" twinkle delay="0.4s" />
+      <Sparkle class="hero__sp hero__sp--5" size={20} twinkle delay="2.2s" />
+    </div>
+
+    <h1 id="hero-title" class="t-display-xl text-brand-display hero__title">
+      <span class="hero__hi">Hi!</span> <span class="hero__name">I’m Phuong</span>
+    </h1>
+    <p class="t-body-lg hero__lead">
+      a designer specializing in <span class="text-brand">UI/UX</span> and <span class="text-brand">Interaction</span> Design
+    </p>
+  </div>
+</section>
+
+<style>
+  .hero { min-height: calc(100svh - var(--header-height)); display: grid; overflow-x: clip; align-items: center; padding-block: var(--space-8) var(--space-16); }
+  .hero__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .hero__visual { position: relative; margin-bottom: var(--space-6); }
+  .hero__frame {
+    /* co theo chiều rộng và chiều cao màn hình (màn hình ngang/thấp) */
+    width: min(clamp(13.75rem, 10rem + 10vw, 17.5rem), max(9rem, (100svh - 17rem) * 0.64)); aspect-ratio: 2 / 3;
+    border-radius: var(--radius-full); overflow: hidden;
+    background: linear-gradient(180deg, var(--neutral-200) 0%, var(--neutral-50) 100%);
+  }
+  .hero__frame--photo { aspect-ratio: auto; border-radius: 0; overflow: visible; background: none; }
+  .hero__frame :global(.hero__photo) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
+  .hero__photo-placeholder { width: 100%; height: 100%; display: grid; place-items: center; }
+  .hero__visual :global(.hero__badge) { position: absolute; top: 8%; right: -22%; width: 80px; height: 80px; }
+  @media (min-width: 400px) { .hero__visual :global(.hero__badge) { right: -28%; width: 96px; height: 96px; } }
+  .hero__visual :global(.hero__sp) { position: absolute; }
+  .hero__visual :global(.hero__sp--1) { top: 34%; left: -30%; }
+  .hero__visual :global(.hero__sp--2) { top: 20%; left: -16%; }
+  .hero__visual :global(.hero__sp--3) { bottom: 12%; left: -24%; }
+  .hero__visual :global(.hero__sp--4) { top: 58%; right: -22%; }
+  .hero__visual :global(.hero__sp--5) { bottom: 22%; right: -34%; }
+
+  .hero__title { margin-bottom: var(--space-4); }
+  .hero__lead { font-family: var(--font-display); font-weight: var(--weight-regular); letter-spacing: 0.01em; max-width: 40rem; }
+
+  @media (min-width: 768px) {
+    .hero__visual :global(.hero__badge) { width: 112px; height: 112px; right: -34%; }
+  }
+  @media (max-height: 500px) and (orientation: landscape) {
+    .hero { min-height: auto; padding-block: var(--space-6) var(--space-12); }
+    .hero__inner { display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto; column-gap: var(--space-16); text-align: left; align-items: end; }
+    .hero__visual { grid-row: 1 / span 2; margin: 0 0 0 var(--space-12); }
+    .hero__title { align-self: end; }
+    .hero__lead { align-self: start; }
+    .hero__visual :global(.hero__badge) { width: 72px; height: 72px; right: auto; left: -34%; top: auto; bottom: 4%; }
+  }
+
+  /* Intro: "Hi!" → "I'm Phuong" → dòng mô tả */
+  .hero__hi, .hero__name, .hero__lead, .hero__visual { animation: rise var(--duration-slow) var(--ease-standard) both; }
+  .hero__visual { animation-duration: var(--duration-intro); }
+  .hero__hi { display: inline-block; animation-delay: 300ms; }
+  .hero__name { display: inline-block; animation-delay: 750ms; }
+  .hero__lead { animation-delay: 1050ms; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+</style>

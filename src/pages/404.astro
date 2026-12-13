@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import Sparkle from '../components/Sparkle.astro';
+---
+<BaseLayout title="Page not found" noindex>
+  <section class="container notfound">
+    <Sparkle size={48} tone="brand" twinkle />
+    <p class="t-display-xl text-brand-display">404</p>
+    <h1 class="t-h1">This page drifted away.</h1>
+    <p class="t-body-lg text-secondary">The page you are looking for doesn’t exist or has been moved.</p>
+    <Button href="/">Back to home</Button>
+  </section>
+</BaseLayout>
+<style>
+  .notfound { min-height: 70svh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4); text-align: center; padding-block: var(--space-16); }
+</style>

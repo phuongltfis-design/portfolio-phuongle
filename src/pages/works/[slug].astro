@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Tag from '../../components/Tag.astro';
+import Sparkle from '../../components/Sparkle.astro';
+
+export async function getStaticPaths() {
+  const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+  return projects.map((project, i) => ({
+    params: { slug: project.id },
+    props: { project, prev: projects[i - 1] ?? null, next: projects[i + 1] ?? null },
+  }));
+}
+const { project, prev, next } = Astro.props;
+const { Content } = await render(project);
+const { title, summary, year, role, tools, tags, cover, coverAlt, placeholder } = project.data;
+---
+<BaseLayout title={title} description={summary} noindex={placeholder}>
+  <article class="project">
+    <header class="container project__header">
+      <a class="project__back t-label" href="/works/"><ArrowLeft size={16} aria-hidden="true" /> All works</a>
+      {placeholder && <span class="placeholder-note">Placeholder project</span>}
+      <h1 class="t-display-l">{title}</h1>
+      <p class="t-body-lg text-secondary project__summary">{summary}</p>
+      <dl class="project__meta">
+        <div><dt class="t-overline text-secondary">Role</dt><dd>{role}</dd></div>
+        <div><dt class="t-overline text-secondary">Year</dt><dd>{year}</dd></div>
+        {tools.length > 0 && <div><dt class="t-overline text-secondary">Tools</dt><dd>{tools.join(', ')}</dd></div>}
+      </dl>
+      {tags.length > 0 && <ul class="project__tags" role="list">{tags.map((t) => <li><Tag>{t}</Tag></li>)}</ul>}
+    </header>
+
+    <div class="container">
+      <div class="project__cover">
+        {cover ? <Image src={cover} alt={coverAlt ?? ''} widths={[720, 1080, 1440]} sizes="(min-width: 1440px) 1232px, 100vw" loading="eager" />
+               : <div class="project__cover-placeholder" aria-hidden="true"><Sparkle size={56} tone="brand" /></div>}
+      </div>
+    </div>
+
+    <div class="container"><div class="prose"><Content /></div></div>
+
+    <nav class="container project__pager" aria-label="More works">
+      {prev ? <a href={`/works/${prev.id}/`} class="pager__link"><span class="t-overline text-secondary"><ArrowLeft size={14} aria-hidden="true" /> Previous</span><span class="t-h2">{prev.data.title}</span></a> : <span />}
+      {next && <a href={`/works/${next.id}/`} class="pager__link pager__link--next"><span class="t-overline text-secondary">Next <ArrowRight size={14} aria-hidden="true" /></span><span class="t-h2">{next.data.title}</span></a>}
+    </nav>
+  </article>
+</BaseLayout>
+
+<style>
+  .project__header { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); padding-block: var(--space-12) var(--space-8); }
+  .project__back { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-target); text-decoration: none; color: var(--color-text-brand); }
+  .project__summary { max-width: var(--measure); }
+  .project__meta { display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-12); margin-top: var(--space-4); }
+  .project__meta dd { margin-top: var(--space-1); font-weight: var(--weight-medium); }
+  .project__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .project__cover { border-radius: var(--radius-lg); overflow: hidden; aspect-ratio: 16 / 9; background: var(--color-bg-subtle); }
+  .project__cover :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .project__cover-placeholder { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue-50), var(--neutral-100)); }
+
+  .prose { max-width: var(--measure); margin-inline: auto; padding-block: var(--space-16); }
+  .prose :global(h2) { font-family: var(--font-display); font-variation-settings: var(--font-display-settings); font-weight: 400; font-size: var(--text-h1); line-height: var(--leading-h1); margin: var(--space-12) 0 var(--space-4); }
+  .prose :global(h2:first-child) { margin-top: 0; }
+  .prose :global(h3) { font-family: var(--font-display); font-weight: 400; font-size: var(--text-h3); line-height: var(--leading-h3); margin: var(--space-8) 0 var(--space-3); }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { color: var(--color-text-secondary); margin-bottom: var(--space-4); }
+  .prose :global(a) { color: var(--color-text-brand); }
+  .prose :global(img) { border-radius: var(--radius-md); margin-block: var(--space-8); }
+
+  .project__pager { display: flex; justify-content: space-between; gap: var(--space-6); padding-block: var(--space-12); border-top: var(--border-thin) solid var(--color-border-subtle); }
+  .pager__link { display: flex; flex-direction: column; gap: var(--space-2); text-decoration: none; }
+  .pager__link span:first-child { display: inline-flex; align-items: center; gap: var(--space-1); }
+  .pager__link--next { text-align: right; align-items: flex-end; margin-left: auto; }
+  .pager__link:hover .t-h2 { color: var(--color-text-brand); }
+</style>

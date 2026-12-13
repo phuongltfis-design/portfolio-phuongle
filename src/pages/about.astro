@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Tag from '../components/Tag.astro';
+import Button from '../components/Button.astro';
+import CvButton from '../components/CvButton.astro';
+
+// Services lấy từ concept (Website · Applications · Mobile · UI/UX · Interaction). Mô tả là PLACEHOLDER.
+const services = [
+  { title: 'UI/UX Design', text: 'PLACEHOLDER — Short description of how you approach user research, flows and interface design.' },
+  { title: 'Interaction Design', text: 'PLACEHOLDER — Short description of prototyping, micro-interactions and motion.' },
+  { title: 'Website', text: 'PLACEHOLDER — Short description of your website design work.' },
+  { title: 'Mobile & Applications', text: 'PLACEHOLDER — Short description of your mobile and app design work.' },
+];
+const tools = ['Figma']; // PLACEHOLDER — bổ sung công cụ bạn dùng
+---
+<BaseLayout title="About" description="About Phuong Le, a designer specializing in UI/UX and Interaction Design.">
+  <Section id="about" eyebrow="About me" class="page-first">
+    <div class="about">
+      <h1 class="t-display-l about__statement" data-reveal>
+        <span class="placeholder-note">Placeholder</span><br />
+        A short statement about who you are and what you care about as a designer.
+      </h1>
+      <div class="about__body" data-reveal>
+        <p class="t-body-lg text-secondary">
+          PLACEHOLDER — Two or three sentences introducing your background, the kind of products you design and how you work with teams.
+        </p>
+        <p class="text-secondary">
+          PLACEHOLDER — A second paragraph about your interests, values or what you are looking for next.
+        </p>
+        <div class="about__actions">
+          <CvButton shape="pill" />
+          <Button href="/contact/" variant="secondary">Get in touch</Button>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <Section id="services" eyebrow="What I do" title="Services">
+    <ul class="services" role="list">
+      {services.map((s, i) => (
+        <li class="service" data-reveal>
+          <span class="service__index t-label text-brand">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="t-h2">{s.title}</h3>
+          <p class="text-secondary">{s.text}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="tools" data-reveal>
+      <p class="t-overline text-secondary">Tools</p>
+      <ul class="tools__list" role="list">{tools.map((t) => <li><Tag tone="brand">{t}</Tag></li>)}</ul>
+    </div>
+  </Section>
+</BaseLayout>
+
+<style>
+  .about { display: grid; gap: var(--space-8); }
+  .about__body { display: flex; flex-direction: column; gap: var(--space-4); max-width: var(--measure); }
+  .about__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+  .services { display: grid; gap: var(--space-8) var(--grid-gutter); }
+  .service { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-6); border-top: var(--border-thin) solid var(--color-border-subtle); }
+  .tools { margin-top: var(--space-12); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+  .tools__list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  @media (min-width: 768px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) {
+    .about { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gutter); }
+    .about__statement { grid-column: 1 / span 6; }
+    .about__body { grid-column: 8 / span 5; padding-top: var(--space-8); }
+    .services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

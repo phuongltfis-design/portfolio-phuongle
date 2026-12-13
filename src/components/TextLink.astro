@@ -1,0 +1,24 @@
+---
+/** Link chữ có gạch chân động + mũi tên tùy chọn. */
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+interface Props { href: string; external?: boolean; arrow?: boolean; class?: string }
+const { href, external = false, arrow = false, class: className } = Astro.props;
+---
+<a class:list={['text-link', className]} href={href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+  <span class="text-link__label"><slot /></span>
+  {arrow && <ArrowUpRight size={18} aria-hidden="true" />}
+  {external && <span class="visually-hidden">(opens in a new tab)</span>}
+</a>
+<style>
+  .text-link {
+    display: inline-flex; align-items: center; gap: var(--space-1);
+    color: var(--color-text-brand); font-weight: var(--weight-medium); text-decoration: none;
+  }
+  .text-link__label {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size var(--duration-base) var(--ease-standard);
+  }
+  .text-link:hover .text-link__label { background-size: 0 1px; background-position: 100% 100%; }
+  .text-link :global(svg) { transition: transform var(--duration-base) var(--ease-emphasized); }
+  .text-link:hover :global(svg) { transform: translate(2px, -2px); }
+</style>

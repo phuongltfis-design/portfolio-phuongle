@@ -1,0 +1,18 @@
+---
+/** Icon thương hiệu. Behance, Dribbble: Simple Icons (CC0).
+ *  LinkedIn: Simple Icons không có → glyph "in" tạm thời, thay bằng logo chính thức từ LinkedIn Brand khi có. */
+import { siBehance, siDribbble } from 'simple-icons';
+import type { SocialIcon } from '../data/site';
+interface Props { name: SocialIcon; size?: number }
+const { name, size = 20 } = Astro.props;
+const paths: Record<string, string> = { behance: siBehance.path, dribbble: siDribbble.path };
+---
+{name === 'linkedin' ? (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <circle cx="5" cy="5" r="2.2" fill="currentColor" />
+    <rect x="3" y="9" width="4" height="12" rx="0.6" fill="currentColor" />
+    <path d="M10 9h3.8v1.8c.7-1.2 2-2.1 4-2.1 3 0 4.2 1.9 4.2 5V21h-4v-6.4c0-1.6-.5-2.6-1.9-2.6-1.5 0-2.1 1.1-2.1 2.6V21h-4z" fill="currentColor" />
+  </svg>
+) : (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={paths[name]} fill="currentColor" /></svg>
+)}

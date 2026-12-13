@@ -1,0 +1,143 @@
+/* ==========================================================
+   Design Tokens — Design Foundation V0.1 (đã duyệt 13/12/2026)
+   Sửa giá trị ở đây để thay đổi toàn bộ website.
+   Lớp 1: Primitive · Lớp 2: Semantic (component chỉ dùng Semantic)
+   ========================================================== */
+:root {
+  /* ---------- Primitive: Color ---------- */
+  --blue-50: #eef1ff;
+  --blue-100: #dde3fe;
+  --blue-300: #9babf5;
+  --blue-500: #4965f8;
+  --blue-600: #3550e0;
+  --blue-700: #2a3fb3;
+  --neutral-0: #ffffff;
+  --neutral-50: #f5f5f5;
+  --neutral-100: #ebebeb;
+  --neutral-200: #d9d9d9;
+  --neutral-400: #a3a3a3;
+  --neutral-600: #555555;
+  --neutral-900: #000000;
+  --red-600: #b42318;
+  --green-700: #12804a;
+
+  /* ---------- Semantic: Color ---------- */
+  --color-bg-page: var(--neutral-50);
+  --color-bg-surface: var(--neutral-0);
+  --color-bg-subtle: var(--neutral-100);
+  --color-bg-inverse: var(--neutral-900);
+  --color-bg-brand-subtle: var(--blue-50);
+  --color-text-primary: var(--neutral-900);
+  --color-text-secondary: var(--neutral-600);
+  --color-text-inverse: var(--neutral-0);
+  --color-text-brand-display: var(--blue-500); /* chỉ chữ ≥ 24px */
+  --color-text-brand: var(--blue-600);
+  --color-border-subtle: var(--neutral-200);
+  --color-border-strong: var(--neutral-400);
+  --color-decor-brand: var(--blue-300);
+  --color-decor-neutral: var(--neutral-200);
+  --color-focus-ring: var(--blue-500);
+  --color-error: var(--red-600);
+  --color-success: var(--green-700);
+
+  /* ---------- Typography ---------- */
+  /* Display: Porsha Richela (demo, dùng cá nhân); Gloock (OFL) dự phòng. Chỉ có 1 độ đậm (400). */
+  --font-display: 'Porsha Richela', 'Gloock', Georgia, serif;
+  /* Body/UI: Work Sans (OFL, miễn phí, hỗ trợ tiếng Việt), variable 100–900 */
+  --font-body: 'Work Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display-settings: normal;
+
+  /* Fluid: mobile 360px → desktop 1440px */
+  --text-display-xl: clamp(2.75rem, 2.167rem + 2.593vw, 4.5rem);  /* 44 → 72 */
+  --text-display-l: clamp(2.25rem, 1.833rem + 1.852vw, 3.5rem);   /* 36 → 56 */
+  --text-h1: clamp(1.875rem, 1.667rem + 0.926vw, 2.5rem);         /* 30 → 40 */
+  --text-h2: clamp(1.5rem, 1.417rem + 0.37vw, 1.75rem);           /* 24 → 28 */
+  --text-h3: clamp(1.125rem, 1.083rem + 0.185vw, 1.25rem);        /* 18 → 20 */
+  --text-body-lg: clamp(1.0625rem, 1rem + 0.278vw, 1.25rem);      /* 17 → 20 */
+  --text-body: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-label: 0.875rem;
+  --text-overline: 0.6875rem;
+
+  --leading-display-xl: 1.05;
+  --leading-display-l: 1.1;
+  --leading-h1: 1.15;
+  --leading-h2: 1.25;
+  --leading-h3: 1.4;
+  --leading-body-lg: 1.5;
+  --leading-body: 1.6;
+  --leading-tight: 1.2;
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+
+  --tracking-display: 0;
+  --tracking-h1: 0;
+  --tracking-label: 0.01em;
+  --tracking-overline: 0.2em;
+  --measure: 68ch;
+
+  /* ---------- Spacing (cơ sở 4px) ---------- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-6: 1.5rem;   /* 24 */
+  --space-8: 2rem;     /* 32 */
+  --space-10: 2.5rem;  /* 40 */
+  --space-12: 3rem;    /* 48 */
+  --space-16: 4rem;    /* 64 */
+  --space-24: 6rem;    /* 96 */
+  --space-32: 8rem;    /* 128 */
+
+  /* ---------- Layout ---------- */
+  --container-max: 77rem;        /* 1232 */
+  --page-margin: 1.25rem;        /* 20 mobile */
+  --grid-gutter: var(--space-4); /* 16 mobile */
+  --grid-columns: 4;
+  --section-space: var(--space-16);
+  --header-height: 4.5rem;
+
+  /* ---------- Border & Radius ---------- */
+  --border-thin: 1px;
+  --border-thick: 2px;
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-full: 9999px;
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.06);
+  --shadow-md: 0 8px 24px rgb(0 0 0 / 0.08);
+
+  /* ---------- Icon ---------- */
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-lg: 1.5rem;
+  --tap-target: 2.75rem; /* 44 */
+
+  /* ---------- Motion ---------- */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 500ms;
+  --duration-intro: 1200ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.3, 0, 0, 1.2);
+}
+
+/* Breakpoints: md 768 · lg 1024 · xl 1440 (CSS không cho dùng biến trong media query) */
+@media (min-width: 768px) {
+  :root {
+    --page-margin: 2.5rem;       /* 40 */
+    --grid-gutter: var(--space-6);
+    --grid-columns: 8;
+    --section-space: var(--space-24);
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --page-margin: 6.5rem;       /* 104 */
+    --grid-gutter: var(--space-8);
+    --grid-columns: 12;
+    --section-space: var(--space-32);
+  }
+}

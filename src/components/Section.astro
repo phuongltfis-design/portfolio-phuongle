@@ -1,0 +1,26 @@
+---
+/** Khung section chuẩn: overline + tiêu đề + nội dung. */
+interface Props { id: string; eyebrow?: string; title?: string; titleTag?: 'h1' | 'h2'; intro?: string; class?: string }
+const { id, eyebrow, title, titleTag = 'h2', intro, class: className } = Astro.props;
+const Title = titleTag;
+const headingId = `${id}-title`;
+---
+<section id={id} class:list={['section', className]} aria-labelledby={title ? headingId : undefined}>
+  <div class="container">
+    {(eyebrow || title) && (
+      <header class="section__header" data-reveal>
+        {eyebrow && <p class="t-overline text-brand section__eyebrow">{eyebrow}</p>}
+        {title && <Title id={headingId} class="t-display-l">{title}</Title>}
+        {intro && <p class="t-body-lg text-secondary section__intro">{intro}</p>}
+      </header>
+    )}
+    <slot />
+  </div>
+</section>
+<style>
+  .section { padding-block: var(--section-space); }
+  .section.page-first { padding-top: var(--space-12); }
+  .section__header { margin-bottom: var(--space-12); max-width: 48rem; }
+  .section__eyebrow { margin-bottom: var(--space-4); display: flex; align-items: center; gap: var(--space-2); }
+  .section__intro { margin-top: var(--space-4); max-width: var(--measure); }
+</style>

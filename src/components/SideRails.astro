@@ -1,0 +1,24 @@
+---
+/** Rail cố định hai bên (chỉ ≥ 1024px): trái = mạng xã hội, phải = tải CV. */
+import SocialLinks from './SocialLinks.astro';
+import RailMark from './RailMark.astro';
+import CvButton from './CvButton.astro';
+---
+<aside class="rail rail--left" aria-label="Social links" transition:persist="rail-left">
+  <RailMark />
+  <SocialLinks direction="column" />
+</aside>
+<div class="rail rail--right" transition:persist="rail-right">
+  <CvButton />
+</div>
+<style>
+  .rail { display: none; }
+  @media (min-width: 1024px) {
+    .rail {
+      position: fixed; bottom: var(--space-12); z-index: 20;
+      display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
+    }
+    .rail--left { left: calc(var(--space-12) - var(--space-3)); }
+    .rail--right { right: var(--space-12); }
+  }
+</style>
