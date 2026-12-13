@@ -2,22 +2,25 @@
 /**
  * Nút tải CV.
  *  - shape 'icon' (rail phải): tròn đen; hover/focus → mở rộng sang trái, hiện chữ.
- *  - shape 'pill': luôn hiện chữ.
+ *  - shape 'pill': luôn hiện chữ + icon (About, menu mobile).
+ *  - shape 'text': chỉ chữ, cao 48px, chữ 20px (header).
+ *  Hover mọi dạng: nền xanh primary.
  */
 import Download from '@lucide/astro/icons/download';
 import { site } from '../data/site';
-interface Props { shape?: 'icon' | 'pill'; class?: string }
+interface Props { shape?: 'icon' | 'pill' | 'text'; class?: string }
 const { shape = 'icon', class: className } = Astro.props;
 const ready = Boolean(site.cv);
-const label = ready ? 'Download CV' : 'CV coming soon';
+// Luôn hiện "Download CV" theo thiết kế; khi chưa có file: vô hiệu + chú thích "coming soon" cho trình đọc màn hình/tooltip.
+const label = 'Download CV';
 const Tag = ready ? 'a' : 'button';
 const attrs = ready
   ? { href: site.cv!, download: '' }
   : { type: 'button', 'aria-disabled': 'true' };
 ---
-<Tag class:list={['cv', `cv--${shape}`, className]} {...attrs} title={ready ? undefined : label}>
-  <span class="cv__label">{label}</span>
-  <Download class="cv__icon" aria-hidden="true" />
+<Tag class:list={['cv', `cv--${shape}`, className]} {...attrs} title={ready ? undefined : 'CV coming soon'}>
+  <span class="cv__label">{label}{!ready && <span class="visually-hidden"> (coming soon)</span>}</span>
+  {shape !== 'text' && <Download class="cv__icon" aria-hidden="true" />}
 </Tag>
 <style>
   .cv {
@@ -29,11 +32,16 @@ const attrs = ready
     font-family: var(--font-body); font-size: var(--text-body); font-weight: var(--weight-medium);
     line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer;
   }
+  .cv { transition: background-color var(--duration-fast) var(--ease-standard); }
+  .cv:hover, .cv:focus-visible { background: var(--color-text-brand); }
   .cv[aria-disabled='true'] { cursor: help; }
   .cv :global(.cv__icon) { width: 1.25rem; height: 1.25rem; flex: none; margin-inline: calc((var(--cv-size) - 1.25rem) / 2); }
   .cv__label { padding-left: var(--space-4); font-size: var(--text-label); }
   .cv--pill { --cv-size: var(--tap-target); font-size: var(--text-label); }
   .cv--pill :global(.cv__icon) { width: var(--icon-md); height: var(--icon-md); margin-inline: var(--space-4) var(--space-4); }
+
+  .cv--text { --cv-size: 3rem; padding-inline: var(--space-8); font-size: 1.25rem; font-weight: var(--weight-regular); }
+  .cv--text .cv__label { padding-left: 0; font-size: inherit; }
 
   /* Dạng icon: chữ ẩn, chạy ra khi hover/focus */
   .cv--icon .cv__label {

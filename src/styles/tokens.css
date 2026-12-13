@@ -43,8 +43,8 @@
   /* ---------- Typography ---------- */
   /* Display: Porsha Richela (demo, dùng cá nhân); Gloock (OFL) dự phòng. Chỉ có 1 độ đậm (400). */
   --font-display: 'Porsha Richela', 'Gloock', Georgia, serif;
-  /* Body/UI: Work Sans (OFL, miễn phí, hỗ trợ tiếng Việt), variable 100–900 */
-  --font-body: 'Work Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Body/UI/menu: Geist (OFL, miễn phí, có tiếng Việt), variable 100–900 — GĐ8 */
+  --font-body: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display-settings: normal;
 
   /* Fluid: mobile 360px → desktop 1440px */

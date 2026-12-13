@@ -1,10 +1,10 @@
 ---
-/** Header: logo + menu ngang (≥ 768px) · icon 4 chấm mở overlay (< 768px). */
+/** Header: logo trái · menu + nút Download CV bên phải (≥ 768px) · icon 4 chấm mở overlay (< 768px).
+ *  ThemeToggle tạm gỡ khỏi header theo layout GĐ8; component giữ lại cho dark mode V0.2. */
 import X from '@lucide/astro/icons/x';
 import Logo from './Logo.astro';
 import SocialLinks from './SocialLinks.astro';
 import CvButton from './CvButton.astro';
-import ThemeToggle from './ThemeToggle.astro';
 import { site } from '../data/site';
 ---
 <header class="header" data-header transition:persist="site-header">
@@ -25,7 +25,7 @@ import { site } from '../data/site';
       </ul>
     </nav>
     <div class="header__actions">
-      <ThemeToggle />
+      <CvButton shape="text" class="header__cv" />
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-open>
       <span class="visually-hidden">Open menu</span>
       <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
@@ -65,17 +65,21 @@ import { site } from '../data/site';
     transition: border-color var(--duration-base) var(--ease-standard);
   }
   .header.is-scrolled { border-bottom-color: var(--color-border-subtle); }
-  .header__inner { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-4); }
-  .header__inner > :global(.logo) { justify-self: start; }
-  /* ≥1024: header trải rộng, lề bằng rail để logo/nút sáng-tối thẳng hàng icon mạng xã hội/nút CV */
+  .header__inner { height: 100%; display: flex; align-items: center; gap: var(--header-gap); }
+  .header__inner > :global(.logo) { margin-right: auto; }
+  /* ≥1024: header trải rộng, lề bằng rail để logo / nút Download CV thẳng hàng icon mạng xã hội / nút CV tròn */
   @media (min-width: 1024px) { .header__inner { max-width: none; padding-inline: var(--chrome-margin); } }
-  .header__actions { grid-column: 3; justify-self: end; display: flex; align-items: center; gap: var(--space-2); }
+  .header { --header-gap: var(--space-8); }
+  @media (min-width: 1280px) { .header { --header-gap: var(--space-16); } }
+  .header__actions { display: flex; align-items: center; gap: var(--space-2); }
+  .header__actions :global(.header__cv) { display: none; }
+  @media (min-width: 768px) { .header__actions :global(.header__cv) { display: inline-flex; } }
 
-  .nav { display: none; grid-column: 2; }
-  .nav__list { display: flex; gap: var(--space-8); }
+  .nav { display: none; }
+  .nav__list { display: flex; gap: var(--header-gap); }
   .nav__link {
     position: relative; display: inline-flex; align-items: center; min-height: var(--tap-target);
-    font-family: var(--font-body); font-size: 1.25rem; /* 20px */ font-weight: var(--weight-medium); letter-spacing: 0.01em;
+    font-family: var(--font-body); font-size: 1.25rem; /* 20px */ font-weight: var(--weight-medium); letter-spacing: 0;
     text-decoration: none; color: var(--color-text-primary); transition: color var(--duration-fast) var(--ease-standard);
   }
   /* Hover: chữ cũ trượt lên, chữ mới (màu xanh) chạy từ dưới lên thay thế */
