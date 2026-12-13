@@ -64,7 +64,7 @@ const personLd = {
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
-    <SideRails />
+    {!showFooter && <SideRails />}  {/* Rail 2 bên chỉ ở trang không có footer (Home) — GĐ8 */}
     <div class="page" transition:animate={pageTransition}>
       <main id="main"><slot /></main>
       {showFooter && <Footer />}
