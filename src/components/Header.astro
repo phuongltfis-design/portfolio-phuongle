@@ -61,13 +61,13 @@ import { site } from '../data/site';
 <style>
   .header {
     position: sticky; top: 0; z-index: 30; /* cố định hoàn toàn, padding top 40px giữ nguyên khi cuộn */
-    height: calc(var(--header-height) + var(--header-top-extra)); padding-top: var(--header-top-extra);
-    background: color-mix(in srgb, var(--color-bg-page) 85%, transparent);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-    border-bottom: var(--border-thin) solid transparent;
-    transition: border-color var(--duration-base) var(--ease-standard);
+    /* padding trên = dưới (nội dung căn giữa trong chiều cao header); nền đặc, không viền, không blur */
+    height: calc(var(--header-height) + 2 * var(--header-top-extra));
+    background: var(--color-bg-page);
+    transition: box-shadow var(--duration-base) var(--ease-standard);
   }
-  .header.is-scrolled { border-bottom-color: var(--color-border-subtle); }
+  /* Khi cuộn: chỉ một lớp bóng rất nhẹ để tách header khỏi nội dung */
+  .header.is-scrolled { box-shadow: 0 2px 12px rgb(0 0 0 / 0.04); }
   /* Logo trái · menu giữa màn hình · nút CV phải */
   .header__inner { height: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-4); }
   .header__inner > :global(.logo) { justify-self: start; }
