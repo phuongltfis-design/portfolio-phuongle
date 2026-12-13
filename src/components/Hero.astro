@@ -39,6 +39,12 @@ const portrait: ImageMetadata | null = heroImage;
 <style>
   .hero { min-height: calc(100svh - var(--header-height)); display: grid; overflow-x: clip; align-items: center; padding-block: var(--space-8) var(--space-16); }
   /* ≥1024: nội dung dồn xuống đáy, dòng cuối thẳng hàng đáy rail (icon mạng xã hội / công tắc) */
+  /* < 1024: chừa chỗ cho hàng icon + công tắc ở đáy */
+  @media (max-width: 1023.98px) {
+    .hero { padding-bottom: calc(var(--chrome-bottom) + var(--tap-target) + var(--space-6)); }
+    /* ảnh co thêm theo chiều cao để chừa hàng icon ở đáy */
+    .hero .hero__frame { width: min(clamp(13.75rem, 4rem + 19vw, 24rem), max(9rem, (100svh - 25.5rem) * 0.64)); }
+  }
   @media (min-width: 1024px) { .hero { align-items: end; padding-top: var(--space-6); padding-bottom: var(--chrome-bottom); } }
   .hero__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
   .hero__visual { position: relative; margin-bottom: var(--space-6); }

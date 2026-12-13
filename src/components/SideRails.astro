@@ -1,5 +1,6 @@
 ---
-/** Rail cố định hai bên (chỉ ≥ 1024px): trái = mạng xã hội, phải = công tắc sáng/tối dọc (nút CV nằm ở header). */
+/** Rail 2 bên trang Home: trái = mạng xã hội, phải = công tắc sáng/tối.
+ *  ≥ 1024px: cột dọc (công tắc dọc) · < 1024px: hàng ngang ở đáy màn hình (công tắc ngang). */
 import SocialLinks from './SocialLinks.astro';
 import RailMark from './RailMark.astro';
 import ThemeToggle from './ThemeToggle.astro';
@@ -9,21 +10,29 @@ import ThemeToggle from './ThemeToggle.astro';
   <SocialLinks direction="column" />
 </aside>
 <div class="rail rail--right" transition:persist="rail-right">
-  <ThemeToggle vertical />
+  <span class="rail__toggle rail__toggle--v"><ThemeToggle vertical /></span>
+  <span class="rail__toggle rail__toggle--h"><ThemeToggle /></span>
 </div>
 <style>
-  .rail { display: none; }
-  @media (min-width: 1024px) {
-    .rail {
-      /* absolute (không fixed): Home vừa 1 màn nên rail đứng đúng đáy màn hình, và nảy cùng trang khi cuộn quá đà trên Mac (không bị "đứng yên" lệch nhịp) */
-      position: absolute; bottom: var(--chrome-bottom); z-index: 20;
-      display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
-    }
-    /* Thẳng hàng với mép logo / nút sáng-tối của header (--chrome-margin) */
-    /* màn rộng hơn container: rail theo mép container để thẳng hàng header/nội dung */
-    .rail { --rail-edge: max(var(--chrome-margin), (100vw - var(--container-max)) / 2); }
-    /* icon 18px nằm giữa vùng chạm 44px → lùi (44-18)/2 để mép icon thẳng logo */
-    .rail--left { left: calc(var(--rail-edge) - (var(--tap-target) - 18px) / 2); }
-    .rail--right { right: var(--rail-edge); align-items: flex-end; }
+  .rail {
+    /* absolute (không fixed): Home vừa 1 màn nên rail đứng đúng đáy màn hình và nảy cùng trang */
+    position: absolute; bottom: var(--chrome-bottom); z-index: 20;
+    display: flex; flex-direction: column; align-items: center; gap: var(--space-3);
+    /* thẳng hàng lề header; màn rộng hơn container thì theo mép container */
+    --rail-edge: max(var(--chrome-margin), (100vw - var(--container-max)) / 2);
+  }
+  /* icon 18px nằm giữa vùng chạm 44px → lùi (44-18)/2 để mép icon thẳng logo */
+  .rail--left { left: calc(var(--rail-edge) - (var(--tap-target) - 18px) / 2); }
+  .rail--right { right: var(--rail-edge); align-items: flex-end; }
+  .rail__toggle { display: flex; }
+  .rail__toggle--h { display: none; }
+
+  /* < 1024px: hàng ngang ở đáy — social nằm ngang, ẩn đường kẻ, công tắc ngang căn giữa hàng icon */
+  @media (max-width: 1023.98px) {
+    .rail--left :global(.rail-mark) { display: none; }
+    .rail--left :global(.social--column) { flex-direction: row; }
+    .rail--right { height: var(--tap-target); justify-content: center; }
+    .rail__toggle--v { display: none; }
+    .rail__toggle--h { display: flex; }
   }
 </style>
