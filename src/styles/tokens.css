@@ -98,7 +98,8 @@
   --grid-gutter: var(--space-4); /* 16 mobile */
   --grid-columns: 4;
   --section-space: var(--space-16);
-  --header-pad-y: 1.5rem;    /* padding trên = dưới của header (24 mobile, 36 desktop) — header hug nội dung */
+  --header-height-target: 5.625rem; /* 90px — chiều cao header (GĐ8) */
+  --header-pad-y: calc((var(--header-height-target) - var(--header-content)) / 2); /* padding trên = dưới, nội dung căn giữa */
   --header-content: 2.75rem; /* phần tử cao nhất trong header (nút menu 44 mobile, nút CV 40 desktop) — chỉ dùng để tính bố cục */
   --header-height: calc(2 * var(--header-pad-y) + var(--header-content)); /* suy ra, không đặt cứng */
 
@@ -140,7 +141,6 @@
   :root {
     --page-margin: 5rem;         /* 80 — lề 2 bên trang (GĐ8) */
     --chrome-margin: var(--page-margin); /* = lề trang: header, rail và nội dung cùng lề 2 bên (GĐ8) */
-    --header-pad-y: 2.25rem;     /* 36 — header = 36 + nút 40 + 36 */
     --header-content: 2.5rem;
     --chrome-bottom: clamp(3.75rem, 8svh, 6rem); /* đáy rail + Hero: tối thiểu 60px, 64–72px ở màn 800–900px cao, tối đa 96px */
     --grid-gutter: var(--space-8);
