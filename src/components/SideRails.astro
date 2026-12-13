@@ -1,6 +1,6 @@
 ---
 /** Rail 2 bên trang Home: trái = mạng xã hội, phải = công tắc sáng/tối.
- *  ≥ 1024px: cột dọc (công tắc dọc) · < 1024px: hàng ngang ở đáy màn hình (công tắc ngang). */
+ *  ≥ 768px: cột dọc (công tắc dọc) · < 768px (mobile, sẽ layout lại sau): hàng ngang ở đáy. */
 import SocialLinks from './SocialLinks.astro';
 import RailMark from './RailMark.astro';
 import ThemeToggle from './ThemeToggle.astro';
@@ -27,8 +27,8 @@ import ThemeToggle from './ThemeToggle.astro';
   .rail__toggle { display: flex; }
   .rail__toggle--h { display: none; }
 
-  /* < 1024px: hàng ngang ở đáy — social nằm ngang, ẩn đường kẻ, công tắc ngang căn giữa hàng icon */
-  @media (max-width: 1023.98px) {
+  /* < 768px (mobile): hàng ngang ở đáy — social nằm ngang, ẩn đường kẻ, công tắc ngang căn giữa hàng icon */
+  @media (max-width: 767.98px) {
     .rail--left :global(.rail-mark) { display: none; }
     .rail--left :global(.social--column) { flex-direction: row; }
     .rail--right { height: var(--tap-target); justify-content: center; }

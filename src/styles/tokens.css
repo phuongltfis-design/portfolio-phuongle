@@ -134,6 +134,7 @@
 @media (min-width: 768px) {
   :root {
     --page-margin: 2.5rem;       /* 40 */
+    --chrome-bottom: clamp(3.75rem, 8svh, 6rem); /* đáy rail + Hero (≥768): tối thiểu 60px, 64–72px ở màn 800–900px cao, tối đa 96px */
     --grid-gutter: var(--space-6);
     --grid-columns: 8;
     --section-space: var(--space-24);
@@ -144,7 +145,6 @@
     --page-margin: 5rem;         /* 80 — lề 2 bên trang (GĐ8) */
     --chrome-margin: var(--page-margin); /* = lề trang: header, rail và nội dung cùng lề 2 bên (GĐ8) */
     --header-content: 2.5rem;
-    --chrome-bottom: clamp(3.75rem, 8svh, 6rem); /* đáy rail + Hero: tối thiểu 60px, 64–72px ở màn 800–900px cao, tối đa 96px */
     --grid-gutter: var(--space-8);
     --grid-columns: 12;
     --section-space: var(--space-32);
