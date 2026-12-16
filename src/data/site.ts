@@ -12,7 +12,8 @@ export const site = {
     'Portfolio of Phuong Le, a designer specializing in UI/UX and Interaction Design.',
   roles: ['Website', 'Applications', 'Mobile', 'Designer'],
   email: 'phuonglt.faic@gmail.com',
-  cv: null as string | null, // PLACEHOLDER — đặt withBase('/cv.pdf') sau khi thêm file vào thư mục public/
+  // CV trên Google Drive (người dùng cung cấp 16/12) — mở tab mới
+  cv: 'https://drive.google.com/file/d/1hyfCfm7rt4dGQ8uf061d-izwrAQ5LStD/view?usp=sharing' as string | null,
   socials: [
     { label: 'Behance', icon: 'behance', href: 'https://www.behance.net/phuonglt397' },
     { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/phuong-le-081990224/' },

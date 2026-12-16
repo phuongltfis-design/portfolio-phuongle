@@ -4,14 +4,16 @@ interface Props {
   size?: number;
   tone?: 'brand' | 'neutral';
   twinkle?: boolean;
+  /** Bay lơ lửng như bông tuyết (GĐ8). --float-dur chỉnh tốc độ. */
+  float?: boolean;
   delay?: string;
   class?: string;
   style?: string;
 }
-const { size = 24, tone = 'neutral', twinkle = false, delay = '0s', class: className, style } = Astro.props;
+const { size = 24, tone = 'neutral', twinkle = false, float = false, delay = '0s', class: className, style } = Astro.props;
 ---
 <svg
-  class:list={['sparkle', `sparkle--${tone}`, { 'sparkle--twinkle': twinkle }, className]}
+  class:list={['sparkle', `sparkle--${tone}`, { 'sparkle--twinkle': twinkle, 'sparkle--float': float }, className]}
   style={`--sparkle-delay:${delay};${style ?? ''}`}
   width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false"
 >
@@ -23,6 +25,14 @@ const { size = 24, tone = 'neutral', twinkle = false, delay = '0s', class: class
   .sparkle--brand { color: var(--color-decor-brand); }
   .sparkle--neutral { color: var(--color-decor-neutral); }
   .sparkle--twinkle { animation: twinkle 3s var(--ease-standard) infinite; animation-delay: var(--sparkle-delay); }
+  .sparkle--float { animation: float var(--float-dur, 8s) ease-in-out infinite; animation-delay: var(--sparkle-delay); }
+  /* trôi nhẹ lên xuống, lắc ngang, xoay chậm, mờ/rõ — như bông tuyết lơ lửng */
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: 1; }
+    25% { transform: translate(6px, -10px) rotate(18deg); opacity: 0.75; }
+    50% { transform: translate(-3px, -18px) rotate(-8deg); opacity: 0.55; }
+    75% { transform: translate(-8px, -8px) rotate(12deg); opacity: 0.8; }
+  }
   @keyframes twinkle {
     0%, 100% { opacity: 1; transform: scale(1); }
     50% { opacity: 0.4; transform: scale(0.8); }

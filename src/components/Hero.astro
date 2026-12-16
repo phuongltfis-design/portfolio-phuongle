@@ -1,6 +1,5 @@
 ---
-/** Hero theo concept: ảnh khung viên thuốc + badge xoay + sparkle + lời chào. */
-import RotatingBadge from './RotatingBadge.astro';
+/** Hero theo concept: ảnh khung viên thuốc + sparkle + lời chào. */
 import Sparkle from './Sparkle.astro';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -19,12 +18,11 @@ const portrait: ImageMetadata | null = heroImage;
           <div class="hero__photo-placeholder"><span class="placeholder-note">Photo placeholder</span></div>
         )}
       </div>
-      <RotatingBadge class="hero__badge" />
-      <Sparkle class="hero__sp hero__sp--1" size={36} twinkle />
-      <Sparkle class="hero__sp hero__sp--2" size={14} twinkle delay="0.8s" />
-      <Sparkle class="hero__sp hero__sp--3" size={24} twinkle delay="1.6s" />
-      <Sparkle class="hero__sp hero__sp--4" size={10} tone="brand" twinkle delay="0.4s" />
-      <Sparkle class="hero__sp hero__sp--5" size={20} twinkle delay="2.2s" />
+      <Sparkle class="hero__sp hero__sp--1" size={36} float style="--float-dur:9s" />
+      <Sparkle class="hero__sp hero__sp--2" size={14} float delay="-2s" style="--float-dur:7s" />
+      <Sparkle class="hero__sp hero__sp--3" size={24} float delay="-4s" style="--float-dur:10s" />
+      <Sparkle class="hero__sp hero__sp--4" size={10} tone="brand" float delay="-1s" style="--float-dur:6s" />
+      <Sparkle class="hero__sp hero__sp--5" size={20} float delay="-5s" style="--float-dur:8s" />
     </div>
 
     <h1 id="hero-title" class="t-display-xl text-brand-display hero__title" aria-label="Hi! I’m Phuong">
@@ -57,8 +55,6 @@ const portrait: ImageMetadata | null = heroImage;
   .hero__frame--photo { aspect-ratio: auto; border-radius: 0; overflow: visible; background: none; }
   .hero__frame :global(.hero__photo) { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1); }
   .hero__photo-placeholder { width: 100%; height: 100%; display: grid; place-items: center; }
-  .hero__visual :global(.hero__badge) { position: absolute; top: 12%; right: -14%; width: 80px; height: 80px; }
-  @media (min-width: 400px) { .hero__visual :global(.hero__badge) { right: -15%; width: 96px; height: 96px; } }
   .hero__visual :global(.hero__sp) { position: absolute; }
   .hero__visual :global(.hero__sp--1) { top: 34%; left: -30%; }
   .hero__visual :global(.hero__sp--2) { top: 20%; left: -16%; }
@@ -71,7 +67,6 @@ const portrait: ImageMetadata | null = heroImage;
     font-size: var(--text-lead); line-height: 1.35; } /* token lead: 18 (mobile) → 24 (desktop) */
 
   @media (min-width: 768px) {
-    .hero__visual :global(.hero__badge) { width: 112px; height: 112px; right: -16%; }
   }
   @media (max-height: 500px) and (orientation: landscape) {
     .hero { min-height: auto; padding-block: var(--space-6) var(--space-12); }
@@ -79,7 +74,6 @@ const portrait: ImageMetadata | null = heroImage;
     .hero__visual { grid-row: 1 / span 2; margin: 0 0 0 var(--space-12); }
     .hero__title { align-self: end; }
     .hero__lead { align-self: start; }
-    .hero__visual :global(.hero__badge) { width: 72px; height: 72px; right: auto; left: -34%; top: auto; bottom: 4%; }
   }
 
   /* Intro (GĐ8) — theo prototype Figma (node 2:516):

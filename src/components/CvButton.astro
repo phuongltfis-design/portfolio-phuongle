@@ -15,11 +15,13 @@ const ready = Boolean(site.cv);
 const label = 'Download CV';
 const Tag = ready ? 'a' : 'button';
 const attrs = ready
-  ? { href: site.cv!, download: '' }
+  ? /^https?:/.test(site.cv!)
+    ? { href: site.cv!, target: '_blank', rel: 'noopener noreferrer' } // link ngoài (Drive): mở tab mới
+    : { href: site.cv!, download: '' }
   : { type: 'button', 'aria-disabled': 'true' };
 ---
 <Tag class:list={['cv', `cv--${shape}`, className]} {...attrs} title={ready ? undefined : 'CV coming soon'}>
-  <span class="cv__label">{label}{!ready && <span class="visually-hidden"> (coming soon)</span>}</span>
+  <span class="cv__label">{label}{!ready && <span class="visually-hidden"> (coming soon)</span>}{ready && /^https?:/.test(site.cv!) && <span class="visually-hidden"> (opens in a new tab)</span>}</span>
   {shape !== 'text' && <Download class="cv__icon" aria-hidden="true" />}
 </Tag>
 <style>
