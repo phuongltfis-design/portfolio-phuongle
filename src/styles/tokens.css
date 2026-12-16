@@ -94,9 +94,9 @@
 
   /* ---------- Layout ---------- */
   --container-max: 80rem;        /* 1280 — 1440 − 2×80 (GĐ8) */
-  --wide-margin-ratio: 0.7;      /* màn > 1440: lề = 70% lề cũ (GĐ8) */
-  /* 100% = bề rộng khối chứa (dùng trong padding/left/right) */
-  --page-edge: max(var(--page-margin), (100% - var(--container-max)) / 2 * var(--wide-margin-ratio));
+  /* Lề 2 bên (GĐ8): ≤1440 = page-margin · 1440→1920: 80→140px · 1920→2560: 140→200px (tăng đều)
+     100% = bề rộng khối chứa (dùng trong padding/left/right) */
+  --page-edge: max(var(--page-margin), 80px + (100% - 1440px) * 0.125);
   --page-margin: 1.25rem;        /* 20 mobile */
   --chrome-margin: var(--page-margin); /* lề header + rail */
   --chrome-bottom: 1.5rem;       /* đáy rail + Hero trên màn < 1024 (24px) */
@@ -152,4 +152,8 @@
     --grid-columns: 12;
     --section-space: var(--space-32);
   }
+}
+
+@media (min-width: 1920px) {
+  :root { --page-edge: calc(140px + (100% - 1920px) * 0.09375); }
 }
