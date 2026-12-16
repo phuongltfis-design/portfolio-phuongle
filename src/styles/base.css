@@ -67,9 +67,9 @@ ul[role='list'], ol[role='list'] { list-style: none; padding: 0; }
 /* ---------- Layout utilities ---------- */
 .container {
   width: 100%;
-  max-width: calc(var(--container-max) + 2 * var(--page-margin));
   margin-inline: auto;
-  padding-inline: var(--page-margin);
+  /* lề = page-margin; màn > 1440: phần lề dư chỉ lấy 70% (GĐ8, 1920 → lề 224px) */
+  padding-inline: var(--page-edge);
 }
 .grid {
   display: grid;

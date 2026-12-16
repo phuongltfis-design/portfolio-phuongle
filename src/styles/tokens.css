@@ -94,6 +94,9 @@
 
   /* ---------- Layout ---------- */
   --container-max: 80rem;        /* 1280 — 1440 − 2×80 (GĐ8) */
+  --wide-margin-ratio: 0.7;      /* màn > 1440: lề = 70% lề cũ (GĐ8) */
+  /* 100% = bề rộng khối chứa (dùng trong padding/left/right) */
+  --page-edge: max(var(--page-margin), (100% - var(--container-max)) / 2 * var(--wide-margin-ratio));
   --page-margin: 1.25rem;        /* 20 mobile */
   --chrome-margin: var(--page-margin); /* lề header + rail */
   --chrome-bottom: 1.5rem;       /* đáy rail + Hero trên màn < 1024 (24px) */
