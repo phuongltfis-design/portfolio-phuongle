@@ -82,17 +82,24 @@ const portrait: ImageMetadata | null = heroImage;
     .hero__visual :global(.hero__badge) { width: 72px; height: 72px; right: auto; left: -34%; top: auto; bottom: 4%; }
   }
 
-  /* Intro (GĐ8): "Hi!" hiện dần từ dưới lên ở giữa → trượt sang trái nhường chỗ,
-     "I'm Phuong" chạy từ trái qua (lộ ra từ sau chữ Hi) → dòng mô tả */
-  .hero__hi, .hero__lead, .hero__visual { animation: rise var(--duration-slow) var(--ease-standard) both; }
+  /* Intro (GĐ8) — theo prototype Figma (node 2:516):
+     1) "Hi!" hiện dần từ dưới lên ở giữa  2) dừng rồi trượt sang trái nhường chỗ
+     3) "I'm Phuong" lộ dần từ trái qua phải tại chỗ  4) dòng mô tả hiện dần khi tên lộ được ~1/3 */
+  .hero {
+    --intro-hi-in: 300ms;    --intro-hi-dur: 600ms;
+    --intro-move-in: 3100ms; --intro-move-dur: 1000ms;
+    --intro-name-in: 5300ms; --intro-name-dur: 1800ms;
+    --intro-lead-in: 5900ms;
+  }
+  .hero__lead, .hero__visual { animation: rise var(--duration-slow) var(--ease-standard) both; }
   .hero__visual { animation-duration: var(--duration-intro); }
-  .hero__hi { display: inline-block; animation-delay: 300ms; }
-  .hero__name { display: inline-grid; grid-template-columns: 1fr; overflow-x: clip;
-    animation: name-open var(--duration-intro-name) var(--ease-standard) 900ms both; }
+  .hero__hi { display: inline-block; animation: rise var(--intro-hi-dur) var(--ease-standard) var(--intro-hi-in) both; }
+  .hero__name { display: inline-grid; grid-template-columns: 1fr;
+    animation: name-open var(--intro-move-dur) var(--ease-standard) var(--intro-move-in) both; }
   .hero__name-text { min-width: 0; white-space: nowrap;
-    animation: name-slide var(--duration-intro-name) var(--ease-standard) 900ms both; }
-  .hero__lead { animation-delay: 1500ms; }
+    animation: name-wipe var(--intro-name-dur) var(--ease-standard) var(--intro-name-in) both; }
+  .hero__lead { animation-delay: var(--intro-lead-in); }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
   @keyframes name-open { from { grid-template-columns: 0fr; } }
-  @keyframes name-slide { from { transform: translateX(-100%); opacity: 0; } }
+  @keyframes name-wipe { from { clip-path: inset(-25% 100% -25% 0); } to { clip-path: inset(-25% 0 -25% 0); } }
 </style>
