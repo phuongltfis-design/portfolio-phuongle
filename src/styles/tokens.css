@@ -126,6 +126,7 @@
   --duration-base: 250ms;
   --duration-slow: 500ms;
   --duration-intro: 1200ms;
+  --duration-intro-name: 600ms; /* GĐ8: "I’m Phuong" chạy vào */
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-emphasized: cubic-bezier(0.3, 0, 0, 1.2);
 }

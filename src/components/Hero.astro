@@ -27,8 +27,8 @@ const portrait: ImageMetadata | null = heroImage;
       <Sparkle class="hero__sp hero__sp--5" size={20} twinkle delay="2.2s" />
     </div>
 
-    <h1 id="hero-title" class="t-display-xl text-brand-display hero__title">
-      <span class="hero__hi">Hi!</span> <span class="hero__name">I’m Phuong</span>
+    <h1 id="hero-title" class="t-display-xl text-brand-display hero__title" aria-label="Hi! I’m Phuong">
+      <span class="hero__hi">Hi!</span> <span class="hero__name"><span class="hero__name-text">I’m Phuong</span></span>
     </h1>
     <p class="t-body-lg hero__lead">
       a designer specializing in <span class="text-brand">UI/UX</span> and <span class="text-brand">Interaction</span> Design
@@ -82,11 +82,17 @@ const portrait: ImageMetadata | null = heroImage;
     .hero__visual :global(.hero__badge) { width: 72px; height: 72px; right: auto; left: -34%; top: auto; bottom: 4%; }
   }
 
-  /* Intro: "Hi!" → "I'm Phuong" → dòng mô tả */
-  .hero__hi, .hero__name, .hero__lead, .hero__visual { animation: rise var(--duration-slow) var(--ease-standard) both; }
+  /* Intro (GĐ8): "Hi!" hiện dần từ dưới lên ở giữa → trượt sang trái nhường chỗ,
+     "I'm Phuong" chạy từ trái qua (lộ ra từ sau chữ Hi) → dòng mô tả */
+  .hero__hi, .hero__lead, .hero__visual { animation: rise var(--duration-slow) var(--ease-standard) both; }
   .hero__visual { animation-duration: var(--duration-intro); }
   .hero__hi { display: inline-block; animation-delay: 300ms; }
-  .hero__name { display: inline-block; animation-delay: 750ms; }
-  .hero__lead { animation-delay: 1050ms; }
+  .hero__name { display: inline-grid; grid-template-columns: 1fr; overflow-x: clip;
+    animation: name-open var(--duration-intro-name) var(--ease-standard) 900ms both; }
+  .hero__name-text { min-width: 0; white-space: nowrap;
+    animation: name-slide var(--duration-intro-name) var(--ease-standard) 900ms both; }
+  .hero__lead { animation-delay: 1500ms; }
   @keyframes rise { from { opacity: 0; transform: translateY(16px); } }
+  @keyframes name-open { from { grid-template-columns: 0fr; } }
+  @keyframes name-slide { from { transform: translateX(-100%); opacity: 0; } }
 </style>
