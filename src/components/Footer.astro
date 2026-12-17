@@ -1,6 +1,6 @@
 ---
 /** Footer (GĐ8): nền xanh nhạt brand, mọi thứ căn giữa theo cột:
- *  ảnh động con mắt → "Get in Touch." → câu mời → icon mạng xã hội → "Made with ❣️ by PhuongLe" → Back to top */
+ *  ảnh động con mắt → "Get in Touch." → câu mời → icon mạng xã hội → "Made with ❣️ by PhuongLe" · nút tròn Back to top ở góc phải */
 import ArrowUp from '@lucide/astro/icons/arrow-up';
 import SocialLinks from './SocialLinks.astro';
 import { withBase } from '../utils/url';
@@ -13,13 +13,13 @@ import { withBase } from '../utils/url';
     </picture>
     <h2 class="footer__title">Get <strong>in Touch.</strong></h2>
     <p class="footer__lead">So that we can talk more about…</p>
-    <SocialLinks />
+    <SocialLinks size={28} />
     <p class="t-body-sm footer__credit">Made with <span aria-label="love" role="img">❣️</span> by PhuongLe</p>
-    <a class="footer__top t-label" href="#main">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
+    <a class="footer__top" href="#main" aria-label="Back to top"><ArrowUp size={20} aria-hidden="true" /></a>
   </div>
 </footer>
 <style>
-  .footer { background: var(--color-bg-brand-subtle); padding-block: var(--space-16) var(--space-8); }
+  .footer { position: relative; background: var(--blue-150); padding-block: var(--space-16); }
   .footer__inner { display: flex; flex-direction: column; align-items: center; text-align: center; }
   .footer__art img { display: block; width: clamp(140px, 12vw, 180px); height: auto; }
   .footer__title {
@@ -27,9 +27,16 @@ import { withBase } from '../utils/url';
     font-size: var(--text-display-l); color: var(--color-text-brand-display);
   }
   .footer__title strong { font-weight: 700; }
-  .footer__lead { margin-top: var(--space-4); color: var(--color-text-primary); }
-  .footer__inner > :global(.social) { margin-top: var(--space-10); }
+  .footer__lead { margin-top: var(--space-4); font-weight: 300; color: var(--color-text-primary); }
+  .footer__inner > :global(.social) { margin-top: var(--space-10); gap: var(--space-12); }
   .footer__credit { margin-top: var(--space-10); color: var(--color-text-primary); }
-  .footer__top { margin-top: var(--space-4); display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-target); text-decoration: none; }
-  .footer__top:hover { color: var(--color-text-brand); }
+  /* nút icon tròn, góc phải dưới, thẳng lề với nội dung */
+  .footer__top {
+    position: absolute; right: var(--page-edge); bottom: var(--space-12);
+    display: grid; place-items: center; width: var(--tap-target); height: var(--tap-target); border-radius: var(--radius-full);
+    background: var(--color-bg-inverse); color: var(--color-text-inverse);
+    transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-base) var(--ease-emphasized);
+  }
+  .footer__top:hover, .footer__top:focus-visible { background: var(--color-text-brand); transform: translateY(-3px); }
+  @media (max-width: 767.98px) { .footer__top { position: static; margin-top: var(--space-6); } }
 </style>
