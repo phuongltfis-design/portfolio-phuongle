@@ -17,6 +17,8 @@ const projects = defineCollection({
       coverAlt: z.string().optional(),
       order: z.number().default(99),
       featured: z.boolean().default(true),
+      /** private = hiện icon khóa khi hover; public = icon mắt */
+      access: z.enum(['public', 'private']).default('public'),
       placeholder: z.boolean().default(false),
     }),
 });

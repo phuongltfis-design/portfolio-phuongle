@@ -6,6 +6,7 @@ role: "PLACEHOLDER — your role"
 tools: ["Figma"]
 tags: ["UI/UX", "Placeholder"]
 order: 2
+access: private
 placeholder: true
 ---
 

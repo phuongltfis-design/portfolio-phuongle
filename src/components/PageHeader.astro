@@ -1,0 +1,23 @@
+---
+/** Tiêu đề đầu trang (GĐ8): chữ display xanh, căn giữa, 2 ngôi sao 2 bên.
+ *  Dùng lại cho các trang: <PageHeader title="Project" /> — có thể thêm intro. */
+import Sparkle from './Sparkle.astro';
+interface Props { title: string; intro?: string; id?: string; tag?: 'h1' | 'h2' }
+const { title, intro, id = 'page-title', tag = 'h1' } = Astro.props;
+const T = tag;
+---
+<header class="page-header" data-reveal>
+  <div class="page-header__row">
+    <Sparkle class="page-header__sp" size={18} tone="brand" float style="--float-dur:7s" />
+    <T id={id} class="t-display-xl text-brand-display page-header__title">{title}</T>
+    <Sparkle class="page-header__sp" size={18} tone="brand" float delay="-3s" style="--float-dur:8s" />
+  </div>
+  {intro && <p class="t-body-lg text-secondary page-header__intro">{intro}</p>}
+</header>
+<style>
+  .page-header { text-align: center; margin-bottom: var(--space-12); }
+  .page-header__row { display: inline-flex; align-items: center; gap: var(--space-8); }
+  .page-header :global(.page-header__sp) { color: var(--color-text-brand-display); }
+  .page-header__intro { margin: var(--space-4) auto 0; max-width: var(--measure); }
+  @media (max-width: 767.98px) { .page-header__row { gap: var(--space-4); } }
+</style>

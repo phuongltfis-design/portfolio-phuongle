@@ -1,31 +1,33 @@
 ---
+/** Thẻ dự án (GĐ8): ảnh tràn khung trên, tên + mô tả + tag bên dưới.
+ *  Hover: hiện vòng tròn mờ với icon — khóa (private) hoặc mắt (public).
+ *  Đặt trong file dự án: cover (ảnh), access: 'private' | 'public'. */
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Lock from '@lucide/astro/icons/lock';
+import Eye from '@lucide/astro/icons/eye';
 import Tag from './Tag.astro';
 import Sparkle from './Sparkle.astro';
 import { withBase } from '../utils/url';
 interface Props { project: CollectionEntry<'projects'>; headingLevel?: 'h2' | 'h3' }
 const { project, headingLevel = 'h3' } = Astro.props;
-const { title, summary, year, tags, cover, coverAlt, placeholder } = project.data;
+const { title, summary, tags, cover, coverAlt, access } = project.data;
+const isPrivate = access === 'private';
 const H = headingLevel;
 const href = withBase(`/works/${project.id}/`);
 ---
-<article class="card" data-reveal>
+<article class:list={['card', { 'card--private': isPrivate }]} data-reveal>
   <div class="card__media">
     {cover ? (
-      <Image src={cover} alt={coverAlt ?? ''} widths={[480, 720, 960]} sizes="(min-width: 768px) 50vw, 100vw" class="card__img" />
+      <Image src={cover} alt={coverAlt ?? ''} widths={[400, 600, 800]} sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" class="card__img" />
     ) : (
       <div class="card__placeholder" aria-hidden="true"><Sparkle size={40} tone="brand" /></div>
     )}
+    <span class="card__badge" aria-hidden="true">{isPrivate ? <Lock size={22} /> : <Eye size={22} />}</span>
   </div>
   <div class="card__body">
-    <div class="card__meta t-body-sm text-secondary">
-      <span>{year}</span>
-      {placeholder && <span class="placeholder-note">Placeholder</span>}
-    </div>
-    <H class="t-h2 card__title">
-      <a href={href} class="card__link">{title}<ArrowUpRight size={22} aria-hidden="true" class="card__arrow" /></a>
+    <H class="card__title">
+      <a href={href} class="card__link">{title}{isPrivate && <span class="visually-hidden"> (private project)</span>}</a>
     </H>
     <p class="text-secondary card__summary">{summary}</p>
     {tags.length > 0 && (
@@ -35,25 +37,35 @@ const href = withBase(`/works/${project.id}/`);
 </article>
 <style>
   .card {
-    position: relative; display: flex; flex-direction: column; overflow: hidden;
-    background: var(--color-bg-surface); border: var(--border-thin) solid var(--color-border-subtle);
-    border-radius: var(--radius-md);
+    position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
+    background: var(--color-bg-surface); border-radius: var(--radius-md);
     transition: transform var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard),
       opacity var(--duration-slow) var(--ease-standard);
   }
   .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-  .card__media { aspect-ratio: 4 / 3; margin: var(--space-3); border-radius: var(--radius-lg); overflow: hidden; background: var(--color-bg-subtle); }
+  /* ảnh tràn khung, tỉ lệ 4:3 */
+  .card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-bg-subtle); }
   .card__media :global(.card__img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-slow) var(--ease-standard); }
   .card:hover :global(.card__img) { transform: scale(1.03); }
   .card__placeholder { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue-50), var(--neutral-100)); }
-  .card__body { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-3) var(--space-6) var(--space-6); }
-  .card__meta { display: flex; align-items: center; gap: var(--space-2); }
-  .card__link { display: inline-flex; align-items: center; gap: var(--space-2); text-decoration: none; }
+  /* icon khóa / mắt khi hover */
+  .card__badge {
+    position: absolute; top: 50%; left: 50%; display: grid; place-items: center;
+    width: 5rem; height: 5rem; border-radius: var(--radius-full);
+    background: rgb(255 255 255 / 0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    color: var(--color-text-brand-display);
+    opacity: 0; transform: translate(-50%, -50%) scale(0.8);
+    transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-emphasized);
+  }
+  .card:hover .card__badge, .card:has(.card__link:focus-visible) .card__badge { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .card__body { display: flex; flex-direction: column; gap: var(--space-2); flex: 1; padding: var(--space-6); }
+  .card__title { font-family: var(--font-body); font-size: var(--text-h3); font-weight: 600; line-height: 1.25; }
+  .card__link { text-decoration: none; color: inherit; }
   /* toàn bộ card bấm được */
-  .card__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+  .card__link::after { content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: 1; }
   .card__link:focus-visible { outline: none; }
   .card:has(.card__link:focus-visible) { outline: var(--border-thick) solid var(--color-focus-ring); outline-offset: 2px; }
-  .card :global(.card__arrow) { color: var(--color-text-brand); transition: transform var(--duration-base) var(--ease-emphasized); }
-  .card:hover :global(.card__arrow) { transform: translate(3px, -3px); }
+  .card__summary { font-size: var(--text-body-sm); }
   .card__tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-2); }
+  @media (prefers-reduced-motion: reduce) { .card__badge { transition: none; } }
 </style>
