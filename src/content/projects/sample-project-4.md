@@ -5,6 +5,8 @@ year: 2026
 role: "PLACEHOLDER — your role"
 tools: ["Figma"]
 tags: ["UI/UX", "Placeholder"]
+cover: "../../assets/projects/sample-cover.png"
+coverAlt: "Sample project cover (placeholder)"
 order: 4
 placeholder: true
 ---

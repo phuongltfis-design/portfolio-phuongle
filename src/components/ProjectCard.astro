@@ -39,22 +39,24 @@ const href = withBase(`/works/${project.id}/`);
   .card {
     position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
     background: var(--color-bg-surface); border-radius: var(--radius-md);
-    transition: transform var(--duration-base) var(--ease-standard), box-shadow var(--duration-base) var(--ease-standard),
-      opacity var(--duration-slow) var(--ease-standard);
+    transition: opacity var(--duration-slow) var(--ease-standard);
   }
-  .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+  /* hover: card đứng yên, chỉ ảnh phóng nhẹ + lớp phủ tối nhẹ để icon rõ */
   /* ảnh tràn khung, tỉ lệ 4:3 */
   .card__media { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--color-bg-subtle); }
   .card__media :global(.card__img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--duration-slow) var(--ease-standard); }
-  .card:hover :global(.card__img) { transform: scale(1.03); }
-  .card__placeholder { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue-50), var(--neutral-100)); }
+  .card:hover :global(.card__img), .card:hover .card__placeholder { transform: scale(1.04); }
+  .card__media::after { content: ''; position: absolute; inset: 0; background: rgb(0 0 0 / 0.24); opacity: 0;
+    transition: opacity var(--duration-base) var(--ease-standard); }
+  .card:hover .card__media::after, .card:has(.card__link:focus-visible) .card__media::after { opacity: 1; }
+  .card__placeholder { width: 100%; height: 100%; display: grid; place-items: center; background: linear-gradient(135deg, var(--blue-50), var(--neutral-100)); transition: transform var(--duration-slow) var(--ease-standard); }
   /* icon khóa / mắt khi hover */
   .card__badge {
     position: absolute; top: 50%; left: 50%; display: grid; place-items: center;
     width: 5rem; height: 5rem; border-radius: var(--radius-full);
-    background: rgb(255 255 255 / 0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+    background: rgb(255 255 255 / 0.85); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     color: var(--color-text-brand-display);
-    opacity: 0; transform: translate(-50%, -50%) scale(0.8);
+    z-index: 1; opacity: 0; transform: translate(-50%, -50%) scale(0.8);
     transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-emphasized);
   }
   .card:hover .card__badge, .card:has(.card__link:focus-visible) .card__badge { opacity: 1; transform: translate(-50%, -50%) scale(1); }
