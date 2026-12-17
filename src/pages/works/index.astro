@@ -19,7 +19,8 @@ const projects = (await getCollection('projects', (p) => p.data.featured)).sort(
 <style>
   .section { padding-block: var(--space-12) var(--section-space); }
   /* 1 cột (mobile) · 2 cột (tablet) · 3 cột (≥1024) */
-  .projects { display: grid; gap: var(--grid-gutter); }
+  /* hàng cách nhau 64px (≈ gấp đôi), cột giữ khoảng gutter */
+  .projects { display: grid; column-gap: var(--grid-gutter); row-gap: var(--space-16); }
   @media (min-width: 768px) { .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (min-width: 1024px) { .projects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
