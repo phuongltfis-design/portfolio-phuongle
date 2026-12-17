@@ -1,18 +1,13 @@
 ---
+/** Footer (GĐ8): nền xanh nhạt brand · trái: mạng xã hội · giữa: "Made with ❣️ by PhuongLe" · phải: công tắc + Back to top */
 import ArrowUp from '@lucide/astro/icons/arrow-up';
-import Logo from './Logo.astro';
 import SocialLinks from './SocialLinks.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { site } from '../data/site';
-const year = new Date().getFullYear();
 ---
 <footer class="footer">
   <div class="container footer__inner">
-    <div class="footer__brand">
-      <Logo />
-      <p class="t-body-sm text-secondary">© {year} {site.name}. All rights reserved.</p>
-    </div>
-    <SocialLinks />
+    <div class="footer__social"><SocialLinks /></div>
+    <p class="t-body-sm footer__credit">Made with <span aria-label="love" role="img">❣️</span> by PhuongLe</p>
     <div class="footer__end">
       <ThemeToggle />
       <a class="footer__top t-label" href="#main">Back to top <ArrowUp size={16} aria-hidden="true" /></a>
@@ -20,10 +15,17 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 <style>
-  .footer { border-top: var(--border-thin) solid var(--color-border-subtle); padding-block: var(--space-12); }
-  .footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-6); }
-  .footer__brand { display: flex; flex-direction: column; gap: var(--space-2); }
-  .footer__end { display: flex; align-items: center; gap: var(--space-6); }
+  .footer { background: var(--color-bg-brand-subtle); padding-block: var(--space-12); }
+  .footer__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-6); }
+  /* lùi phần đệm vùng chạm để icon đầu thẳng mép lề với logo header */
+  .footer__social { justify-self: start; margin-left: calc((var(--tap-target) - 18px) / -2); }
+  .footer__credit { text-align: center; color: var(--color-text-primary); }
+  .footer__end { justify-self: end; display: flex; align-items: center; gap: var(--space-6); }
   .footer__top { display: inline-flex; align-items: center; gap: var(--space-2); min-height: var(--tap-target); text-decoration: none; }
   .footer__top:hover { color: var(--color-text-brand); }
+  /* mobile (tạm thời, sẽ làm lại): xếp dọc, căn giữa */
+  @media (max-width: 767.98px) {
+    .footer__inner { grid-template-columns: 1fr; justify-items: center; }
+    .footer__social, .footer__end { justify-self: center; margin-left: 0; }
+  }
 </style>
