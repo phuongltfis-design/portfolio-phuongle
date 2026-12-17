@@ -4,8 +4,8 @@
  *  Đặt trong file dự án: cover (ảnh), access: 'private' | 'public'. */
 import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
-import Lock from '@lucide/astro/icons/lock';
-import Eye from '@lucide/astro/icons/eye';
+import lockSvg from '../assets/icons/lock.svg?raw'; // icon người dùng cung cấp (GĐ8)
+import eyeSvg from '../assets/icons/eye.svg?raw';
 import Tag from './Tag.astro';
 import Sparkle from './Sparkle.astro';
 import { withBase } from '../utils/url';
@@ -23,7 +23,7 @@ const href = withBase(`/works/${project.id}/`);
     ) : (
       <div class="card__placeholder" aria-hidden="true"><Sparkle size={40} tone="brand" /></div>
     )}
-    <span class="card__badge" aria-hidden="true">{isPrivate ? <Lock size={22} /> : <Eye size={22} />}</span>
+    <span class="card__badge" aria-hidden="true" set:html={isPrivate ? lockSvg : eyeSvg} />
   </div>
   <div class="card__body">
     <H class="card__title">
@@ -59,6 +59,7 @@ const href = withBase(`/works/${project.id}/`);
     z-index: 1; opacity: 0; transform: translate(-50%, -50%) scale(0.8);
     transition: opacity var(--duration-base) var(--ease-standard), transform var(--duration-base) var(--ease-emphasized);
   }
+  .card__badge :global(svg) { width: 24px; height: 24px; }
   .card:hover .card__badge, .card:has(.card__link:focus-visible) .card__badge { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   .card__body { display: flex; flex-direction: column; gap: var(--space-2); flex: 1; padding: var(--space-6); }
   .card__title { font-family: var(--font-body); font-size: var(--text-h3); font-weight: 600; line-height: 1.25; }
