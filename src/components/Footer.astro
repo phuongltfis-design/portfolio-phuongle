@@ -28,11 +28,11 @@ import { withBase } from '../utils/url';
   }
   .footer__title strong { font-weight: 700; }
   .footer__lead { margin-top: var(--space-4); font-weight: 300; color: var(--color-text-primary); }
-  .footer__inner > :global(.social) { margin-top: var(--space-10); gap: var(--space-12); }
+  .footer__inner > :global(.social) { margin-top: var(--space-10); gap: var(--space-4); }
   .footer__credit { margin-top: var(--space-10); color: var(--color-text-primary); }
   /* nút icon tròn, góc phải dưới, thẳng lề với nội dung */
   .footer__top {
-    position: absolute; right: var(--page-edge); bottom: var(--space-12);
+    position: absolute; right: var(--page-edge); bottom: var(--space-16); /* đáy nút = đáy dòng chữ cuối */
     display: grid; place-items: center; width: var(--tap-target); height: var(--tap-target); border-radius: var(--radius-full);
     background: var(--color-bg-inverse); color: var(--color-text-inverse);
     transition: background-color var(--duration-fast) var(--ease-standard), transform var(--duration-base) var(--ease-emphasized);

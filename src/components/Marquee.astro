@@ -1,0 +1,27 @@
+---
+/** Dải chữ chạy liên tục sang phải (GĐ8). <Marquee text="About me" /> */
+interface Props { text: string; repeat?: number }
+const { text, repeat = 12 } = Astro.props;
+const items = Array.from({ length: repeat });
+---
+<div class="marquee" role="presentation">
+  <span class="visually-hidden">{text}</span>
+  <div class="marquee__track" aria-hidden="true">
+    {[0, 1].map(() => (
+      <div class="marquee__group">{items.map(() => <span class="marquee__item">{text}<span class="marquee__dot">·</span></span>)}</div>
+    ))}
+  </div>
+</div>
+<style>
+  .marquee { overflow: hidden; background: var(--blue-500); padding-block: var(--space-6); }
+  .marquee__track { display: flex; width: max-content; animation: marquee-right 40s linear infinite; }
+  .marquee__group { display: flex; flex: none; }
+  .marquee__item {
+    font-family: var(--font-display); font-size: var(--text-h2); line-height: 1.2; white-space: nowrap;
+    color: var(--blue-300);
+  }
+  .marquee__dot { margin-inline: var(--space-3); }
+  /* chạy sang phải: bắt đầu lệch −50% rồi về 0 */
+  @keyframes marquee-right { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+  @media (prefers-reduced-motion: reduce) { .marquee__track { animation: none; } }
+</style>

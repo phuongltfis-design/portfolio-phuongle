@@ -1,72 +1,125 @@
 ---
 import { withBase } from '../utils/url';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
-import Tag from '../components/Tag.astro';
-import Button from '../components/Button.astro';
-import CvButton from '../components/CvButton.astro';
-
-// Services lấy từ concept (Website · Applications · Mobile · UI/UX · Interaction). Mô tả là PLACEHOLDER.
-const services = [
-  { title: 'UI/UX Design', text: 'PLACEHOLDER — Short description of how you approach user research, flows and interface design.' },
-  { title: 'Interaction Design', text: 'PLACEHOLDER — Short description of prototyping, micro-interactions and motion.' },
-  { title: 'Website', text: 'PLACEHOLDER — Short description of your website design work.' },
-  { title: 'Mobile & Applications', text: 'PLACEHOLDER — Short description of your mobile and app design work.' },
-];
-const tools = ['Figma']; // PLACEHOLDER — bổ sung công cụ bạn dùng
+import Marquee from '../components/Marquee.astro';
+import { intro, skills, experience, education } from '../data/about';
 ---
 <BaseLayout title="About" description="About Phuong Le, a designer specializing in UI/UX and Interaction Design.">
-  <Section id="about" eyebrow="About me" class="page-first">
-    <div class="about">
-      <h1 class="t-display-l about__statement" data-reveal>
-        <span class="placeholder-note">Placeholder</span><br />
-        A short statement about who you are and what you care about as a designer.
-      </h1>
-      <div class="about__body" data-reveal>
-        <p class="t-body-lg text-secondary">
-          PLACEHOLDER — Two or three sentences introducing your background, the kind of products you design and how you work with teams.
-        </p>
-        <p class="text-secondary">
-          PLACEHOLDER — A second paragraph about your interests, values or what you are looking for next.
-        </p>
-        <div class="about__actions">
-          <CvButton shape="pill" />
-          <Button href={withBase('/contact/')} variant="secondary">Get in touch</Button>
-        </div>
-      </div>
-    </div>
-  </Section>
+  <!-- 1. Ảnh động + câu giới thiệu -->
+  <section class="container intro page-first" aria-labelledby="about-title">
+    <picture class="intro__media" data-reveal>
+      <source srcset={withBase('/media/about-cat.webp')} type="image/webp" />
+      <img src={withBase('/media/about-cat.gif')} alt="A cat typing quickly on a laptop" width="500" height="500" decoding="async" />
+    </picture>
+    <h1 id="about-title" class="intro__text" data-reveal>{intro}<span class="intro__dot" aria-hidden="true"></span></h1>
+  </section>
 
-  <Section id="services" eyebrow="What I do" title="Services">
-    <ul class="services" role="list">
-      {services.map((s, i) => (
-        <li class="service" data-reveal>
-          <span class="service__index t-label text-brand">{String(i + 1).padStart(2, '0')}</span>
-          <h3 class="t-h2">{s.title}</h3>
-          <p class="text-secondary">{s.text}</p>
+  <!-- 2. Dải chữ chạy -->
+  <Marquee text="About me" />
+
+  <!-- 3. Skills Software -->
+  <section class="container block" aria-labelledby="skills-title">
+    <h2 id="skills-title" class="block__title" data-reveal>Skills <span>Software</span></h2>
+    <div class="skills">
+      {skills.map((g) => (
+        <div class="skills__group" data-reveal>
+          <p class="t-overline text-secondary">{g.group}</p>
+          <ul class="skills__list" role="list">
+            {g.items.map((s) => <li class="skill"><span class="skill__mark" aria-hidden="true">{s.replace('Adobe ', '').slice(0, 2)}</span>{s}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. Work Experiences -->
+  <section class="container block" aria-labelledby="exp-title">
+    <h2 id="exp-title" class="block__title" data-reveal>Work <span>Experiences</span></h2>
+    <ol class="exp" role="list">
+      {experience.map((e) => (
+        <li class="exp__row" data-reveal>
+          <p class="exp__period">{e.period}</p>
+          <div class="exp__main">
+            <h3 class="exp__company">{e.company}</h3>
+            <p class="exp__role">{e.role}</p>
+          </div>
+          <p class="exp__summary text-secondary">{e.summary}</p>
         </li>
       ))}
-    </ul>
-    <div class="tools" data-reveal>
-      <p class="t-overline text-secondary">Tools</p>
-      <ul class="tools__list" role="list">{tools.map((t) => <li><Tag tone="brand">{t}</Tag></li>)}</ul>
-    </div>
-  </Section>
+    </ol>
+  </section>
+
+  <!-- 5. Education Process -->
+  <section class="container block block--last" aria-labelledby="edu-title">
+    <h2 id="edu-title" class="block__title" data-reveal>Education <span>Process</span></h2>
+    <ol class="edu" role="list">
+      {education.map((e, i) => (
+        <li class="edu__card" data-reveal>
+          <span class="edu__index" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <p class="edu__period">{e.period}</p>
+          <h3 class="edu__school">{e.school}</h3>
+          <p class="text-secondary edu__study">{e.study}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
 </BaseLayout>
 
 <style>
-  .about { display: grid; gap: var(--space-8); }
-  .about__body { display: flex; flex-direction: column; gap: var(--space-4); max-width: var(--measure); }
-  .about__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
-  .services { display: grid; gap: var(--space-8) var(--grid-gutter); }
-  .service { display: flex; flex-direction: column; gap: var(--space-3); padding-top: var(--space-6); border-top: var(--border-thin) solid var(--color-border-subtle); }
-  .tools { margin-top: var(--space-12); display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
-  .tools__list { display: flex; flex-wrap: wrap; gap: var(--space-2); }
-  @media (min-width: 768px) { .services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (min-width: 1024px) {
-    .about { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--grid-gutter); }
-    .about__statement { grid-column: 1 / span 6; }
-    .about__body { grid-column: 8 / span 5; padding-top: var(--space-8); }
-    .services { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  /* 1. Intro: ảnh trái, chữ phải */
+  .intro { display: grid; gap: var(--space-8); align-items: center; padding-block: var(--space-12) var(--space-16); }
+  .intro__media img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-md); }
+  .intro__text { font-family: var(--font-display); font-weight: 400; font-size: var(--text-display-l); line-height: 1.2; color: var(--color-text-primary); max-width: 12.5em; }
+  .intro__dot { display: inline-block; width: 0.22em; height: 0.22em; margin-left: 0.15em; background: var(--blue-500); transform: rotate(45deg); vertical-align: 0.1em; }
+  @media (min-width: 768px) {
+    .intro { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--space-16); }
   }
+
+  /* Khung các khối bên dưới */
+  .block { padding-top: var(--space-24); }
+  .block--last { padding-bottom: var(--section-space); }
+  .block__title { font-family: var(--font-display); font-weight: 400; font-size: var(--text-display-l); line-height: 1.1; margin-bottom: var(--space-12); }
+  .block__title span { color: var(--color-text-brand-display); }
+
+  /* 3. Skills: nhóm × ô công cụ */
+  .skills { display: grid; gap: var(--space-8); }
+  .skills__list { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+  .skill {
+    display: inline-flex; align-items: center; gap: var(--space-3); padding: var(--space-2) var(--space-6) var(--space-2) var(--space-2);
+    background: var(--color-bg-surface); border-radius: var(--radius-full); font-weight: 500;
+    transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+  }
+  .skill__mark {
+    display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: var(--radius-full);
+    background: var(--blue-150); color: var(--blue-600); font-size: var(--text-body-sm); font-weight: 600;
+  }
+  .skill:hover { background: var(--blue-500); color: var(--neutral-0); }
+  @media (min-width: 1024px) { .skills { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+  /* 4. Experience: các hàng ngang, hover nền trắng */
+  .exp { border-top: var(--border-thin) solid var(--color-border-subtle); }
+  .exp__row {
+    display: grid; gap: var(--space-2); padding: var(--space-8) var(--space-4);
+    border-bottom: var(--border-thin) solid var(--color-border-subtle);
+    transition: background-color var(--duration-base) var(--ease-standard);
+  }
+  .exp__row:hover { background: var(--color-bg-surface); }
+  .exp__period { font-weight: 500; color: var(--color-text-brand); }
+  .exp__company { font-family: var(--font-body); font-size: var(--text-h3); font-weight: 600; }
+  .exp__role { color: var(--color-text-secondary); }
+  @media (min-width: 768px) {
+    .exp__row { grid-template-columns: minmax(0, 2fr) minmax(0, 4fr) minmax(0, 5fr); gap: var(--grid-gutter); align-items: start; }
+  }
+
+  /* 5. Education: thẻ đánh số */
+  .edu { display: grid; gap: var(--grid-gutter); }
+  .edu__card {
+    position: relative; display: flex; flex-direction: column; gap: var(--space-2);
+    padding: var(--space-8) var(--space-6) var(--space-6); background: var(--color-bg-surface); border-radius: var(--radius-md); overflow: hidden;
+  }
+  .edu__index { position: absolute; top: var(--space-4); right: var(--space-6); font-family: var(--font-display); font-size: var(--text-h1); color: var(--blue-150); }
+  .edu__period { font-weight: 500; color: var(--color-text-brand); }
+  .edu__school { font-family: var(--font-body); font-size: var(--text-h3); font-weight: 600; }
+  @media (min-width: 768px) { .edu { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .edu { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 </style>
